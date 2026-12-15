@@ -362,23 +362,93 @@ body,section,header,footer{transition:background-color .6s,color .6s}
 
 <style>
 #off{background:var(--c);color:var(--ink);border-top:2px solid var(--ink);padding:clamp(64px,9vw,120px) 0}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:26px;margin-top:48px}
-.tile{background:var(--paper);border:2px solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:6px 6px 0 var(--ink);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
-.tile:nth-child(odd){transform:rotate(-1.5deg)}.tile:nth-child(even){transform:rotate(1.5deg)}
-.tile:hover{transform:rotate(0) translateY(-6px)}
-.tile svg{display:block;width:100%;height:auto;border-bottom:2px solid var(--ink)}
-.tile div{padding:16px 18px 20px}
-.tile h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1}
-.tile p{margin-top:6px}
+.scrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(24px,3vw,40px);margin-top:52px;align-items:start}
+.scrap>*{position:relative}
+.tape{position:absolute;top:-14px;left:50%;width:96px;height:26px;margin-left:-48px;background:rgba(255,210,63,.8);border-left:2px dashed rgba(22,20,28,.15);border-right:2px dashed rgba(22,20,28,.15);transform:rotate(-5deg);z-index:2}
+.pol{grid-column:span 4;background:#fff;padding:12px 12px 16px;border:1px solid rgba(22,20,28,.15);box-shadow:6px 8px 0 rgba(22,20,28,.85);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.pol:nth-child(1){transform:rotate(-2.5deg)}.pol:nth-child(2){transform:rotate(2deg);margin-top:28px}
+.pol:hover,.game:hover,.sign:hover{transform:rotate(0) translateY(-6px)}
+.pol .ph{position:relative;aspect-ratio:1/1;overflow:hidden;background:#e9e4d8}
+.pol .ph svg,.pol .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pol .cap{font-family:'Caveat',cursive;font-size:clamp(24px,2.4vw,30px);line-height:1.1;margin-top:12px}
+.pol .cap small{display:block;font-family:Inter,sans-serif;font-size:13px;font-weight:600;color:var(--muted);margin-top:4px}
+.game{grid-column:span 4;transform:rotate(-1.5deg);margin-top:12px;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.case{position:relative;aspect-ratio:3/4;background:#2b2320;border:3px solid var(--ink);border-radius:6px 12px 12px 6px;box-shadow:8px 8px 0 var(--ink);display:flex;flex-direction:column;justify-content:space-between;padding:22px 20px 20px 34px;color:#f3e6cf;overflow:hidden}
+.case::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:4px;background:rgba(243,230,207,.2)}
+.case .lbl{font-size:12px;font-weight:700;color:#d9b98a}
+.case .t{font-family:var(--serif);font-size:clamp(34px,3.6vw,46px);line-height:1}
+.case .sun{width:84px;height:84px;border-radius:50%;background:#c8553d;align-self:flex-end;box-shadow:0 0 0 10px rgba(200,85,61,.25)}
+.case .ln{height:3px;background:#d9b98a;opacity:.5;margin:2px 0}
+.game .cap{font-family:'Caveat',cursive;font-size:28px;margin-top:14px;line-height:1.1}
+.shelf{grid-column:span 8;background:var(--paper);border:2px solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 var(--ink);padding:26px 26px 0}
+.shelf h3,.sign h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1}
+.shelf p{margin-top:4px;color:var(--muted);font-weight:600;font-size:15px}
+.books{display:flex;align-items:flex-end;gap:6px;margin-top:22px;overflow-x:auto;padding-bottom:0}
+.sp{flex:none;width:clamp(48px,6vw,64px);border:2px solid var(--ink);border-bottom:0;border-radius:4px 4px 0 0;writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:center;padding:12px 0;font-weight:700;font-size:14px;line-height:1.15;text-align:center}
+.sp small{display:block;font-weight:600;font-size:11px;opacity:.8;margin-top:6px}
+.shelfboard{height:16px;background:#7a4a26;border-top:2px solid var(--ink);margin:0 -26px}
+.sign{grid-column:span 4;transform:rotate(1.5deg);transition:transform .3s cubic-bezier(.3,1.6,.5,1);display:flex;flex-direction:column;align-items:center}
+.sign .plank{width:100%;background:#8a5a2b;color:#fff3dc;border:3px solid var(--ink);border-radius:8px;padding:18px 20px;box-shadow:6px 6px 0 var(--ink);text-align:center;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.08) 0 2px,transparent 2px 14px)}
+.sign .plank b{display:block;font-family:var(--big);font-weight:400;font-size:clamp(26px,2.6vw,34px);letter-spacing:.02em;text-transform:uppercase;line-height:1}
+.sign .plank span{display:block;margin-top:6px;font-weight:700}
+.sign .post{width:18px;height:70px;background:#6b4428;border:3px solid var(--ink);border-top:0}
+.sign .cap{font-family:'Caveat',cursive;font-size:26px;margin-top:10px;text-align:center}
+@media(max-width:1000px){.pol,.game,.sign{grid-column:span 6}.shelf{grid-column:span 12}.pol:nth-child(2){margin-top:0}}
+@media(max-width:620px){.scrap>*{grid-column:span 12 !important}}
 </style>
 <section id="off" aria-labelledby="offh">
 <div class="wrap">
 <h2 class="h2" id="offh">Off the clock</h2>
-<div class="tiles">
-<article class="tile" data-art="trails"><div><h3>Trails</h3><p>Colorado-born, Utah-based, and always looking for the next trailhead.</p></div></article>
-<article class="tile" data-art="games"><div><h3>Video games</h3><p>There's always one going, and a backlog that never gets shorter.</p></div></article>
-<article class="tile" data-art="books"><div><h3>Reading</h3><p>Usually halfway through something, with a stack waiting behind it.</p></div></article>
-<article class="tile" data-art="trip"><div><h3>Next trip</h3><p>Prague, Vienna, Salzburg and Munich, ending at Oktoberfest.</p></div></article>
+<div class="scrap">
+
+<figure class="pol" style="margin:0">
+<span class="tape" aria-hidden="true"></span>
+<div class="ph">
+<svg viewBox="0 0 300 300" aria-hidden="true"><rect width="300" height="300" fill="#bfe3f5"/><circle cx="236" cy="62" r="26" fill="#ffd23f"/><path d="M0 300V196L46 160 78 176 120 104 150 128 176 70 206 112 236 96 270 150 300 136V300Z" fill="#5b6b7c"/><path d="M120 104 134 122 128 120 120 132 108 124ZM176 70 192 92 184 90 176 102 166 92ZM236 96 248 112 240 110 232 118 224 110Z" fill="#fff"/><path d="M0 300V236L60 214 120 232 190 206 250 226 300 214V300Z" fill="#3e8f5a"/><path d="M150 300C142 280 168 268 160 250S180 222 172 200" stroke="#fff" stroke-width="4" stroke-dasharray="8 7" fill="none"/></svg>
+<!-- Your photo: save it as photos/timpanogos.jpg next to index.html -->
+<img src="photos/timpanogos.jpg" alt="Mount Timpanogos" loading="lazy" onerror="this.remove()">
+</div>
+<figcaption class="cap">Mount Timpanogos<small>My favorite hike in Utah</small></figcaption>
+</figure>
+
+<figure class="pol" style="margin:0">
+<span class="tape" aria-hidden="true" style="transform:rotate(4deg)"></span>
+<div class="ph">
+<svg viewBox="0 0 300 300" aria-hidden="true"><rect width="300" height="300" fill="#8fd0f2"/><circle cx="70" cy="60" r="28" fill="#ffd23f"/><rect y="200" width="300" height="100" fill="#2b7fc1"/><g stroke="#16141c" stroke-width="2"><rect x="30" y="140" width="70" height="80" fill="#fff8ec"/><path d="M24 142 65 112 106 142Z" fill="#c8553d"/><rect x="110" y="120" width="80" height="100" fill="#fff"/><path d="M104 122 150 90 196 122Z" fill="#c8553d"/><rect x="200" y="150" width="70" height="70" fill="#fff8ec"/><path d="M194 152 235 124 276 152Z" fill="#c8553d"/></g><g fill="#2b3fe0"><rect x="48" y="164" width="14" height="18"/><rect x="128" y="140" width="14" height="18"/><rect x="158" y="140" width="14" height="18"/><rect x="142" y="180" width="16" height="40" fill="#16141c"/><rect x="226" y="170" width="14" height="18"/></g></svg>
+<!-- Your photo: save it as photos/spain.jpg next to index.html -->
+<img src="photos/spain.jpg" alt="Spain" loading="lazy" onerror="this.remove()">
+</div>
+<figcaption class="cap">Spain<small>Places I've been</small></figcaption>
+</figure>
+
+<div class="game">
+<div class="case" role="img" aria-label="Game case for Red Dead Redemption 2">
+<span class="lbl">Favorite game</span>
+<span class="sun" aria-hidden="true"></span>
+<div><div class="ln"></div><div class="ln" style="width:70%"></div><p class="t" style="margin-top:14px">Red Dead Redemption 2</p></div>
+</div>
+<p class="cap">A game I love</p>
+</div>
+
+<div class="shelf">
+<h3>From my read shelf</h3>
+<p>Epic fantasy, mostly. A few of the series on it.</p>
+<div class="books">
+<span class="sp" style="height:200px;background:#2b3fe0;color:#fff">The Kingkiller Chronicle<small>Patrick Rothfuss</small></span>
+<span class="sp" style="height:182px;background:#ffd23f">Fitz and the Fool<small>Robin Hobb</small></span>
+<span class="sp" style="height:170px;background:#3e8f5a;color:#fff">Tawny Man<small>Robin Hobb</small></span>
+<span class="sp" style="height:206px;background:#ff4a1c">The Bound and the Broken<small>Ryan Cahill</small></span>
+<span class="sp" style="height:188px;background:#16141c;color:#fff">Ironbound<small>Andrew Givler</small></span>
+</div>
+<div class="shelfboard" aria-hidden="true"></div>
+</div>
+
+<div class="sign">
+<div class="plank"><b>Mt. Timpanogos ▲</b><span>Summit 11,752 ft</span></div>
+<div class="post" aria-hidden="true"></div>
+<p class="cap">Colorado-born, Utah-based, always looking for the next trailhead.</p>
+</div>
+
 </div>
 </div>
 </section>
