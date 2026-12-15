@@ -433,7 +433,13 @@ body,section,header,footer{transition:background-color .6s,color .6s}
 .ticket .tk .bars{height:30px;width:96px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 7px,transparent 7px 9px)}
 .ticket .cap{font-family:'Caveat',cursive;font-size:26px;margin-top:12px;text-align:center}
 @media(max-width:1000px){.side{grid-column:span 6}}
-@media(max-width:1000px){.pol,.game,.sign{grid-column:span 6}.shelf{grid-column:span 12}.pol:nth-child(2){margin-top:0}}
+.stamps{grid-column:span 4;display:flex;gap:16px;justify-content:center;align-items:flex-start;padding-top:6px}
+.pstamp{margin:0;flex:1 1 0;max-width:200px;transform:rotate(var(--rot));transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.pstamp:hover{transform:rotate(0) translateY(-8px) scale(1.06)}
+.pstamp svg{display:block;width:100%;height:auto}
+.pstamp figcaption{font-family:'Caveat',cursive;font-size:24px;text-align:center;margin-top:8px;line-height:1.1}
+@media(min-width:1001px){.stamps{grid-column:1/5;grid-row:1}.game{grid-column:5/9;grid-row:1}.side{grid-column:9/13;grid-row:1/3}.shelf{grid-column:1/9;grid-row:2}}
+@media(max-width:1000px){.pol,.game,.sign,.stamps{grid-column:span 6}.shelf{grid-column:span 12}.pol:nth-child(2){margin-top:0}}
 @media(max-width:620px){.scrap>*{grid-column:span 12 !important}}
 </style>
 <section id="off" aria-labelledby="offh">
@@ -441,25 +447,33 @@ body,section,header,footer{transition:background-color .6s,color .6s}
 <h2 class="h2" id="offh">Off the clock</h2>
 <div class="scrap">
 
-<figure class="pol" style="margin:0">
-<span class="tape" aria-hidden="true"></span>
-<div class="ph">
-<svg viewBox="0 0 300 300" aria-hidden="true"><rect width="300" height="300" fill="#bfe3f5"/><circle cx="236" cy="62" r="26" fill="#ffd23f"/><path d="M0 300V196L46 160 78 176 120 104 150 128 176 70 206 112 236 96 270 150 300 136V300Z" fill="#5b6b7c"/><path d="M120 104 134 122 128 120 120 132 108 124ZM176 70 192 92 184 90 176 102 166 92ZM236 96 248 112 240 110 232 118 224 110Z" fill="#fff"/><path d="M0 300V236L60 214 120 232 190 206 250 226 300 214V300Z" fill="#3e8f5a"/><path d="M150 300C142 280 168 268 160 250S180 222 172 200" stroke="#fff" stroke-width="4" stroke-dasharray="8 7" fill="none"/></svg>
-<!-- Your photo: save it as photos/timpanogos.jpg next to index.html -->
-<img src="photos/timpanogos.jpg" alt="Mount Timpanogos" loading="lazy" onerror="this.remove()">
-</div>
-<figcaption class="cap">Mount Timpanogos<small>My favorite hike in Utah</small></figcaption>
+<div class="stamps">
+<!-- To swap in your photos: save photos/timpanogos.jpg and photos/spain.jpg next to index.html -->
+<figure class="pstamp" style="--rot:-4deg">
+<svg viewBox="0 0 200 244" role="img" aria-label="Postage stamp of Mount Timpanogos">
+<rect x="6" y="6" width="188" height="232" fill="#fffdf6"/>
+<rect x="6" y="6" width="188" height="232" fill="none" style="stroke:var(--c)" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 14.5"/>
+<svg x="22" y="22" width="156" height="150" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice"><rect width="300" height="300" fill="#bfe3f5"/><circle cx="236" cy="62" r="26" fill="#ffd23f"/><path d="M0 300V196L46 160 78 176 120 104 150 128 176 70 206 112 236 96 270 150 300 136V300Z" fill="#5b6b7c"/><path d="M120 104 134 122 128 120 120 132 108 124ZM176 70 192 92 184 90 176 102 166 92ZM236 96 248 112 240 110 232 118 224 110Z" fill="#fff"/><path d="M0 300V236L60 214 120 232 190 206 250 226 300 214V300Z" fill="#3e8f5a"/><path d="M150 300C142 280 168 268 160 250S180 222 172 200" stroke="#fff" stroke-width="4" stroke-dasharray="8 7" fill="none"/><image data-photo href="" data-src="photos/timpanogos.jpg" width="300" height="300" preserveAspectRatio="xMidYMid slice"/></svg>
+<rect x="22" y="22" width="156" height="150" fill="none" stroke="#16141c" stroke-width="2"/>
+<text x="100" y="198" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="21" fill="#16141c">MT. TIMPANOGOS</text>
+<text x="100" y="220" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="11" fill="#4f4b45">UTAH · 11,752 FT</text>
+<g transform="translate(150 40) rotate(-14)" opacity=".55" fill="none" stroke="#16141c" stroke-width="2"><circle r="24"/><path d="M28 -8q6-5 12 0t12 0t12 0M28 0q6-5 12 0t12 0t12 0M28 8q6-5 12 0t12 0t12 0"/></g>
+</svg>
+<figcaption>Favorite hike</figcaption>
 </figure>
-
-<figure class="pol" style="margin:0">
-<span class="tape" aria-hidden="true" style="transform:rotate(4deg)"></span>
-<div class="ph">
-<svg viewBox="0 0 300 300" aria-hidden="true"><rect width="300" height="300" fill="#8fd0f2"/><circle cx="70" cy="60" r="28" fill="#ffd23f"/><rect y="200" width="300" height="100" fill="#2b7fc1"/><g stroke="#16141c" stroke-width="2"><rect x="30" y="140" width="70" height="80" fill="#fff8ec"/><path d="M24 142 65 112 106 142Z" fill="#c8553d"/><rect x="110" y="120" width="80" height="100" fill="#fff"/><path d="M104 122 150 90 196 122Z" fill="#c8553d"/><rect x="200" y="150" width="70" height="70" fill="#fff8ec"/><path d="M194 152 235 124 276 152Z" fill="#c8553d"/></g><g fill="#2b3fe0"><rect x="48" y="164" width="14" height="18"/><rect x="128" y="140" width="14" height="18"/><rect x="158" y="140" width="14" height="18"/><rect x="142" y="180" width="16" height="40" fill="#16141c"/><rect x="226" y="170" width="14" height="18"/></g></svg>
-<!-- Your photo: save it as photos/spain.jpg next to index.html -->
-<img src="photos/spain.jpg" alt="Spain" loading="lazy" onerror="this.remove()">
-</div>
-<figcaption class="cap">Spain<small>Places I've been</small></figcaption>
+<figure class="pstamp" style="--rot:3deg">
+<svg viewBox="0 0 200 244" role="img" aria-label="Postage stamp of Spain">
+<rect x="6" y="6" width="188" height="232" fill="#fffdf6"/>
+<rect x="6" y="6" width="188" height="232" fill="none" style="stroke:var(--c)" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 14.5"/>
+<svg x="22" y="22" width="156" height="150" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice"><rect width="300" height="300" fill="#8fd0f2"/><circle cx="70" cy="60" r="28" fill="#ffd23f"/><rect y="200" width="300" height="100" fill="#2b7fc1"/><g stroke="#16141c" stroke-width="2"><rect x="30" y="140" width="70" height="80" fill="#fff8ec"/><path d="M24 142 65 112 106 142Z" fill="#c8553d"/><rect x="110" y="120" width="80" height="100" fill="#fff"/><path d="M104 122 150 90 196 122Z" fill="#c8553d"/><rect x="200" y="150" width="70" height="70" fill="#fff8ec"/><path d="M194 152 235 124 276 152Z" fill="#c8553d"/></g><g fill="#2b3fe0"><rect x="48" y="164" width="14" height="18"/><rect x="128" y="140" width="14" height="18"/><rect x="158" y="140" width="14" height="18"/><rect x="142" y="180" width="16" height="40" fill="#16141c"/><rect x="226" y="170" width="14" height="18"/></g><image data-photo href="" data-src="photos/spain.jpg" width="300" height="300" preserveAspectRatio="xMidYMid slice"/></svg>
+<rect x="22" y="22" width="156" height="150" fill="none" stroke="#16141c" stroke-width="2"/>
+<text x="100" y="198" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="21" fill="#16141c">ESPAÑA</text>
+<text x="100" y="220" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="11" fill="#4f4b45">PLACES I'VE BEEN</text>
+<g transform="translate(48 150) rotate(-14)" opacity=".55" fill="none" stroke="#16141c" stroke-width="2"><circle r="24"/><path d="M28 -8q6-5 12 0t12 0t12 0M28 0q6-5 12 0t12 0t12 0M28 8q6-5 12 0t12 0t12 0"/></g>
+</svg>
+<figcaption>Been there</figcaption>
 </figure>
+</div>
 
 <div class="game">
 <div class="case" role="img" aria-label="Game case for Red Dead Redemption 2">
@@ -865,6 +879,11 @@ if (!calm && 'IntersectionObserver' in window) {
   document.addEventListener('visibilitychange', () => { on = !document.hidden; if (on && !raf) draw(); });
   draw();
 })();
+
+// stamps: show your photo only once it actually loads (otherwise keep the drawing)
+document.querySelectorAll('image[data-photo]').forEach(im => {
+  const test = new Image(); test.onload = () => im.setAttribute('href', im.dataset.src); test.onerror = () => im.remove(); test.src = im.dataset.src;
+});
 
 let tt;
 function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2200); }
