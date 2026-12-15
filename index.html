@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alex Thurgood</title>
+<meta name="claude:search" content="Personal website of a software engineer in Salt Lake City, laid out like a loud editorial magazine: giant condensed type you can drag around, full-width color bands, a serif italic voice, a live local clock, and project previews that follow the cursor. Covers his day job, side projects, hobbies and contact details, with a button that repaints the whole site in a new color scheme. Also called a personal portfolio or résumé site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#16141c;--paper:#f7f3ea;--a:#ff4a1c;--on-a:#16141c;--b:#1f3bff;--on-b:#ffffff;--c:#ffb3d9;--d:#ffd23f;--muted:#4f4b45;--big:'Anton',Impact,sans-serif;--serif:'Instrument Serif',Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.kicker{font-family:var(--serif);font-style:italic;font-size:22px}
+.h2{font-family:var(--big);font-weight:400;font-size:clamp(56px,11vw,150px);line-height:.86;text-transform:uppercase;letter-spacing:-.01em}
+body,section,header,footer{transition:background-color .6s,color .6s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:2px solid var(--ink)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;min-height:60px;padding-block:8px}
+.top b{font-family:var(--big);font-weight:400;font-size:22px;text-transform:uppercase;letter-spacing:.01em}
+.now{font-size:14px;color:var(--muted)}
+.now strong{color:var(--ink)}
+.top nav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-weight:600;font-size:15px}
+.top nav a{text-decoration:none}
+.top nav a:hover{text-decoration:underline}
+#repaint{min-height:40px;padding:0 14px;border:2px solid var(--ink);border-radius:999px;background:var(--d);font-weight:700;font-size:14px}
+#repaint:hover{transform:rotate(-3deg)}
+@media(max-width:760px){.now{order:3;width:100%}.top nav a{display:none}}
+</style>
+<header class="top">
+<div class="wrap">
+<b>Alex Thurgood</b>
+<span class="now" id="now">It's <strong>—</strong> in Salt Lake City.</span>
+<nav aria-label="Sections"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#resume">Résumé</a><a href="#notes">Notes</a><a href="#hi">Say hi</a><button id="repaint" type="button">Repaint ↻</button></nav>
+</div>
+</header>
+
+<style>
+.hero{background:var(--a);color:var(--on-a);position:relative;overflow:hidden;border-bottom:2px solid var(--ink)}
+.hero .wrap{padding-top:clamp(36px,6vw,72px);padding-bottom:0;position:relative}
+.hero .kicker{margin-bottom:14px}
+.name{font-family:var(--big);font-weight:400;font-size:clamp(84px,20.5vw,300px);line-height:.8;text-transform:uppercase;margin:0;color:var(--paper);-webkit-text-stroke:.012em var(--ink);text-shadow:.035em .035em 0 var(--ink);user-select:none;-webkit-user-select:none}
+.name span{display:inline-block;transition:transform .55s cubic-bezier(.3,1.6,.5,1);cursor:grab;will-change:transform}
+.name span.drag{transition:none;cursor:grabbing}
+.name .line{display:block}
+.sub{font-family:var(--serif);font-size:clamp(26px,3.6vw,44px);line-height:1.12;max-width:760px;margin:28px 0 0}
+.sub em{background:var(--paper);color:var(--ink);padding:0 .2em;font-style:italic}
+.cur{font-size:16px;margin-top:20px;display:inline-block;border-top:2px solid currentColor;padding-top:10px}
+.stk{position:absolute;z-index:2;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px;box-shadow:3px 3px 0 var(--ink)}
+.book{position:absolute;right:7%;top:5%;z-index:2;display:block;transform:rotate(7deg);transition:transform .35s cubic-bezier(.3,1.6,.5,1);color:var(--ink)}
+.book:hover{transform:rotate(0) translateY(-6px)}
+.book .cov{position:relative;width:132px;height:184px;background:var(--ink);color:var(--paper);border:2px solid var(--ink);border-radius:3px 9px 9px 3px;box-shadow:7px 7px 0 rgba(22,20,28,.9);padding:18px 14px 14px 22px;display:flex;flex-direction:column;justify-content:space-between}
+.book .cov::before{content:"";position:absolute;left:9px;top:0;bottom:0;width:2px;background:rgba(247,243,234,.35)}
+.book .t{font-family:var(--serif);font-size:21px;line-height:1.05}
+.book .au{font-size:11px;font-weight:600;line-height:1.3;opacity:.8}
+.book .t{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.book .t.long{font-size:17px}
+.book .rt{display:flex;flex-direction:column;gap:2px}.book .rt[hidden]{display:none}.book .rt .st{color:var(--d);font-size:14px;letter-spacing:1px}.book .rt .av{font-size:10px;font-weight:600;opacity:.75}
+.book .lbl{position:absolute;z-index:3;top:-16px;left:-30px;background:var(--d);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:4px 12px;font-weight:700;font-size:13px;transform:rotate(-14deg);white-space:nowrap;box-shadow:2px 2px 0 var(--ink)}
+.s2{right:17%;top:76%;transform:rotate(-6deg);background:var(--d)}
+.s3{right:4%;top:86%;transform:rotate(4deg)}
+.range{display:block;width:100%;height:clamp(90px,14vw,190px);margin-top:36px}
+@media(max-width:1000px){.stk{display:none}.book{position:relative;right:auto;top:auto;display:inline-block;margin:34px 0 0 30px;transform:rotate(-4deg)}.book .cov{width:118px;height:164px;padding:16px 10px 12px 20px}.book .t{font-size:18px}}
+@media(max-width:600px){.name{line-height:.9}}
+</style>
+<header class="hero" id="top">
+<div class="wrap">
+<p class="kicker">Issue no. 1 · Salt Lake City</p>
+<h1 class="name" id="name" aria-label="Alex Thurgood"><span class="line">Alex</span><span class="line">Thurgood</span></h1>
+<p class="sub">is a software engineer in Salt Lake City who built a literacy platform for <em>20,000+ Utah students</em> and builds AI that shows its work.</p>
+<p class="cur"><b>Currently:</b> keeping 100+ schools online and teaching Lore new tricks.</p>
+<!-- Just finished: change the title and author below when you finish your next book -->
+<div class="book" aria-label="Just finished: Bloody Sands by Andrew Givler, my rating 4 out of 5"><span class="lbl">Just finished</span><div class="cov"><span class="t">Bloody Sands</span><span class="au">Andrew Givler<br>Ironbound, book 3</span><span class="rt"><span class="st">★★★★☆</span></span></div></div>
+<span class="stk s2">from Colorado</span>
+<span class="stk s3">U of U, class of 2025</span>
+</div>
+<svg class="range" viewBox="0 0 1200 190" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 190 L0 120 L120 60 L210 110 L330 30 L430 100 L540 50 L640 120 L760 20 L880 95 L980 55 L1090 115 L1200 70 L1200 190Z" fill="var(--ink)"/>
+<path d="M330 30 L356 54 L340 50 L326 62 L310 48Z M760 20 L790 48 L772 44 L756 58 L738 42Z" fill="var(--paper)"/>
+<path d="M0 190 L0 160 L180 130 L360 158 L560 128 L760 152 L980 126 L1200 150 L1200 190Z" fill="var(--paper)"/>
+</svg>
+</header>
+
+<style>
+.marq{background:var(--ink);color:var(--paper);overflow:hidden;padding:14px 0;border-bottom:2px solid var(--ink)}
+.marq div{display:flex;width:max-content;gap:28px;font-family:var(--big);font-size:clamp(22px,3vw,34px);text-transform:uppercase;white-space:nowrap;animation:mq 34s linear infinite}
+.marq i{font-style:normal;color:var(--d)}
+.marq b{font-family:Inter,sans-serif;font-weight:700;font-size:.42em;letter-spacing:.02em;vertical-align:.45em;margin-right:.6em;padding:.2em .7em;border:2px solid var(--d);border-radius:999px;color:var(--d)}
+.marq:hover div{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="marq" aria-hidden="true"><div id="mq"></div></div>
+
+<style>
+#about{padding:clamp(64px,9vw,120px) 0}
+#about .cols{display:flex;flex-wrap:wrap;gap:40px 64px;margin-top:36px}
+.quote{flex:1 1 420px;font-family:var(--serif);font-size:clamp(34px,4.4vw,58px);line-height:1.05}
+.quote em{color:var(--a);font-style:italic}
+.body{flex:1 1 420px;display:flex;flex-direction:column;gap:18px;max-width:600px}
+.fn{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;margin-left:3px;vertical-align:3px;border:2px solid var(--ink);border-radius:50%;background:var(--d);font-size:12px;font-weight:800;line-height:1}
+.fn[aria-expanded=true]{background:var(--ink);color:var(--paper)}
+.note{display:block;margin-top:10px;padding:12px 16px;background:var(--c);border:2px solid var(--ink);border-radius:4px 16px 16px 16px;font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.3}
+.note[hidden]{display:none}
+</style>
+<section id="about" aria-labelledby="abouth">
+<div class="wrap">
+<h2 class="h2" id="abouth">Hello</h2>
+<div class="cols">
+<p class="quote">I like owning things end to end: building it, shipping it, and <em>picking up the phone</em> when someone who uses it needs help.</p>
+<div class="body">
+<p>I'm Alex, a software engineer in Salt Lake City. I grew up in Colorado and came to Utah for school<button class="fn" type="button" aria-expanded="false" aria-controls="n1" aria-label="Footnote 1">1</button>.<span class="note" id="n1" hidden>B.S. in Software Development from the University of Utah, class of 2025.</span></p>
+<p>In my first year as an engineer I built a statewide literacy platform from zero to launch in about six months. I wrote most of the backend and all of the AWS infrastructure, and now I run it in production for 20,000+ students<button class="fn" type="button" aria-expanded="false" aria-controls="n2" aria-label="Footnote 2">2</button>.<span class="note" id="n2" hidden>There's no dedicated product manager on the project, so feature priorities and sprint planning land on my desk too.</span></p>
+<p>On the side I build the tools I wish existed, like a coding agent that shows you exactly what it plans to change before it changes anything<button class="fn" type="button" aria-expanded="false" aria-controls="n3" aria-label="Footnote 3">3</button>.<span class="note" id="n3" hidden>In Lore, every tool that edits a file drops its change into a review queue. The agent physically can't write to disk without you.</span></p>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+#work{background:var(--paper);border-top:2px solid var(--ink);padding:clamp(64px,9vw,120px) 0}
+#work .head{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:flex-end;justify-content:space-between}
+#work .role{font-family:var(--serif);font-size:clamp(24px,2.6vw,32px);line-height:1.2;max-width:520px}
+#work .role i{display:block;font-size:.72em;color:var(--muted)}
+.feature{margin-top:48px;border:2px solid var(--ink);display:flex;flex-wrap:wrap;background:#fff}
+.feature .txt{flex:1 1 480px;padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:18px}
+.feature h3{font-family:var(--serif);font-size:clamp(34px,4vw,52px);line-height:1.05;font-weight:400}
+.feature .acts{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.nums{flex:1 1 340px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-left:2px solid var(--ink)}
+.nums div{padding:22px clamp(16px,2.4vw,30px);border-bottom:2px solid var(--ink);display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
+.nums div:nth-child(odd){border-right:2px solid var(--ink)}
+.nums div:nth-last-child(-n+2){border-bottom:0}
+.nums b{font-family:var(--big);font-weight:400;font-size:clamp(48px,6vw,84px);line-height:.9;color:var(--a);-webkit-text-stroke:2px var(--ink)}
+.nums span{font-weight:600;font-size:15px}
+.pill{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:2px solid var(--ink);border-radius:999px;background:var(--d);font-weight:700;text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
+.pill:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.built{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:0;margin-top:40px;border-top:2px solid var(--ink)}
+.built article{padding:26px 24px 28px 0;border-bottom:2px solid var(--ink)}
+.built h3{font-family:var(--big);font-weight:400;font-size:30px;line-height:1;text-transform:uppercase;margin-bottom:10px}
+.built p{font-size:16px;max-width:46ch}
+.built .tools{margin-top:12px;font-size:14px;font-weight:600;color:var(--muted)}
+.more{margin-top:28px;font-family:var(--serif);font-size:24px}
+@media(max-width:860px){.nums{border-left:0;border-top:2px solid var(--ink)}}
+</style>
+<section id="work" aria-labelledby="workh">
+<div class="wrap">
+<div class="head"><h2 class="h2" id="workh">The day job</h2><p class="role">Junior Software Developer at Ken Garff for Good<i>Salt Lake City · February 2026 to now</i></p></div>
+<div class="feature">
+<div class="txt">
+<p class="kicker">Utah 2034 Champion Schools</p>
+<h3>The literacy platform for the Utah 2034 Olympic and Paralympic Winter Games, used by kids, teachers and districts across the state.</h3>
+<p>Students log their reading, keep streaks, chase goals and challenges, and earn rewards. Teachers and admins get the view from above. It launched in September 2026, and I've owned it in production every day since, as the technical point of contact for teachers and school staff.</p>
+<div class="acts"><a class="pill" href="https://app.demo.championschools34.org" target="_blank" rel="noopener">Try the public demo ↗</a><a href="https://www.kengarffforgood.org/public-press/utah-2034-champion-schools-education-program-launches-in-elementary-schools-across-utah/" target="_blank" rel="noopener">Read the launch announcement ↗</a></div>
+</div>
+<div class="nums">
+<div><b>~6</b><span>months from zero to launch</span></div>
+<div><b>100+</b><span>schools rostered</span></div>
+<div><b>20K+</b><span>active students</span></div>
+<div><b>18M+</b><span>minutes of reading logged</span></div>
+</div>
+</div>
+<div class="built">
+<article><h3>The cloud</h3><p>A multi-account AWS setup (dev, staging, production) running on ECS Fargate, all defined in CloudFormation. Deploys through OIDC-based CI/CD, with cross-account database re-encryption and safeguards for student data under FERPA, COPPA and CIPA.</p><p class="tools">AWS · ECS Fargate · CloudFormation · RDS · Docker</p></article>
+<article><h3>Signing in</h3><p>Single sign-on through both Clever and ClassLink, using OAuth and JWT. A rostering sync takes each district's differently shaped data and normalizes it into one model, so a school can come on board with no manual account setup.</p><p class="tools">OAuth · JWT · Clever · ClassLink</p></article>
+<article><h3>The product</h3><p>A permission system with six roles, from student to platform admin. Plus the reading features themselves: streaks with backdate validation, goals, challenges, tiered rewards and scoped leaderboards.</p><p class="tools">Django · PostgreSQL · Next.js</p></article>
+<article><h3>Production</h3><p>Bug fixes, new features, and support for the people using it every day. When things broke, I fixed them. Two of those stories are written up in my notes below.</p><p class="tools">On call · Alerting · Incident response</p></article>
+</div>
+<p class="more">Before this I ran technology education programs for the same organization. The full timeline is <a href="#resume">in my résumé below ↓</a></p>
+</div>
+</section>
+
+<style>
+#projects{background:var(--b);color:var(--on-b);border-top:2px solid var(--ink);padding:clamp(64px,9vw,120px) 0}
+#projects .lede{font-family:var(--serif);font-size:clamp(24px,2.6vw,32px);line-height:1.2;max-width:680px;margin-top:20px}
+.list{margin-top:48px;border-top:2px solid currentColor}
+.proj{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:flex-start;padding:30px 0;border-bottom:2px solid currentColor;position:relative}
+.proj h3{flex:0 0 auto;width:min(100%,420px);font-family:var(--big);font-weight:400;font-size:clamp(44px,5.6vw,80px);line-height:.9;text-transform:uppercase;transition:transform .25s}
+.proj:hover h3{transform:translateX(12px);font-style:italic}
+.proj .d{flex:1 1 360px}
+.proj .d p{max-width:580px}
+.proj .d p+p{margin-top:10px}
+.proj .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:14px;font-weight:600}
+.proj .meta span{border:2px solid currentColor;border-radius:999px;padding:2px 12px}
+.proj .meta .st{background:var(--d);color:var(--ink);border-color:var(--ink)}
+.proj a{font-weight:700}
+.thumb{display:none;width:100%;max-width:420px;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.thumb svg,#peek svg{display:block;width:100%;height:auto}
+#peek{position:fixed;left:0;top:0;width:340px;border:3px solid var(--ink);border-radius:10px;overflow:hidden;pointer-events:none;z-index:30;opacity:0;transform:translate(-50%,-50%) rotate(-4deg) scale(.8);transition:opacity .2s,transform .25s;box-shadow:8px 8px 0 var(--ink)}
+#peek.on{opacity:1;transform:translate(-50%,-50%) rotate(-4deg) scale(1)}
+@media (hover:none){.thumb{display:block}#peek{display:none}}
+</style>
+<section id="projects" aria-labelledby="projh">
+<div class="wrap">
+<h2 class="h2" id="projh">On the side</h2>
+<p class="lede">What I build when nobody's asking: tools that explain themselves and leave the last word to a person.</p>
+<div class="list">
+<article class="proj" data-art="lore">
+<h3>Lore</h3>
+<div class="d">
+<p>An AI coding agent that lives in your terminal. Describe a change and it plans, calls tools, and proposes edits. Every tool that would modify a file goes into a diff queue instead, so nothing touches disk until you apply it.</p>
+<p>It indexes your code, git history, docs and architecture decision records, chunks code along the syntax tree instead of by line count, and ranks what it retrieves by where it came from.</p>
+<div class="meta"><span class="st">Active · open source</span><span>Python</span><span>Textual</span><span>Ollama</span><span>ChromaDB</span><span>tree-sitter</span></div>
+<p style="margin-top:14px"><a href="https://github.com/ThurgoodAlex/lore" target="_blank" rel="noopener">github.com/ThurgoodAlex/lore ↗</a></p>
+</div>
+<div class="thumb"></div>
+</article>
+<article class="proj" data-art="wonder">
+<h3>Wonderlust</h3>
+<div class="d">
+<p>A trip planner for people who travel solo and off the usual path. Describe a trip and get a draft right away, where every stop explains why it's there. Finished trips turn into zine-style cards you can share.</p>
+<p>I'm rebuilding it around a planner that works out the trip itself, with AI as an optional extra on top.</p>
+<div class="meta"><span class="st">Rebuilding</span><span>Next.js</span><span>TypeScript</span><span>FastAPI</span><span>PostgreSQL</span><span>OpenStreetMap</span></div>
+</div>
+<div class="thumb"></div>
+</article>
+<article class="proj" data-art="accord">
+<h3>Accord</h3>
+<div class="d">
+<p>A coordination store so AI agents can agree on shared state: compare-and-swap, leases, watches and an event log over gRPC, with Raft consensus written from scratch in Go. Right now it's a spec. Lore will be its first user.</p>
+<div class="meta"><span class="st">Spec stage</span><span>Go</span><span>Raft</span><span>gRPC</span></div>
+</div>
+<div class="thumb"></div>
+</article>
+<article class="proj" data-art="sour">
+<h3>SOUR</h3>
+<div class="d">
+<p>My University of Utah capstone: a thrifting marketplace app, built with a four-person team. We placed in the top 8 of the Utah Entrepreneurship Challenge. I built REST APIs in FastAPI over PostgreSQL, plus TypeScript UI components.</p>
+<div class="meta"><span class="st">Shipped · 2025</span><span>FastAPI</span><span>PostgreSQL</span><span>TypeScript</span></div>
+</div>
+<div class="thumb"></div>
+</article>
+</div>
+</div>
+</section>
+<div id="peek" aria-hidden="true"></div>
+
+<style>
+#resume{background:var(--paper);border-top:2px solid var(--ink);padding:clamp(64px,9vw,120px) 0}
+#resume .head{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end;justify-content:space-between}
+.cv{display:flex;flex-wrap:wrap;gap:48px 64px;margin-top:48px}
+.tl{flex:2 1 520px}
+.tl h3,.sk h3{font-family:var(--serif);font-weight:400;font-size:30px;margin-bottom:6px}
+.job{display:flex;flex-wrap:wrap;gap:4px 28px;padding:22px 0;border-top:2px solid var(--ink)}
+.job .when{flex:0 0 170px;font-weight:700;font-size:15px;padding-top:4px}
+.job .what{flex:1 1 300px}
+.job h4{margin:0;font-family:var(--big);font-weight:400;font-size:26px;line-height:1.05;text-transform:uppercase}
+.job .org{font-family:var(--serif);font-style:italic;font-size:20px;margin:2px 0 8px}
+.job ul{margin:0;padding-left:20px}.job li{margin-bottom:6px}
+.sk{flex:1 1 300px}
+.sk dl{margin:0}
+.sk dt{font-weight:700;margin-top:18px;font-size:15px}
+.sk dd{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.sk dd span{border:2px solid var(--ink);border-radius:999px;padding:2px 12px;font-size:14px;font-weight:600;background:#fff}
+</style>
+<section id="resume" aria-labelledby="resh">
+<div class="wrap">
+<div class="head"><h2 class="h2" id="resh">Résumé</h2><a class="pill" href="resume.pdf" target="_blank" rel="noopener">Download the PDF ↓</a></div>
+<div class="cv">
+<div class="tl">
+<h3>Experience</h3>
+<div class="job"><span class="when">Feb 2026 – now</span><div class="what"><h4>Junior Software Developer</h4><p class="org">Ken Garff for Good · Salt Lake City</p><ul>
+<li>Built most of the Django backend and the AWS infrastructure for Utah 2034 Champion Schools: 100+ schools rostered, 20K+ active students, 18M+ reading minutes.</li>
+<li>Set up dev, staging and production AWS accounts for an ECS Fargate platform in CloudFormation, with OIDC-based CI/CD and student-data safeguards for FERPA, COPPA and CIPA.</li>
+<li>Built Clever and ClassLink single sign-on and a rostering sync that lets districts onboard with no manual account setup.</li>
+<li>Own production since launch, including two incidents: a traffic surge and an API quota overrun.</li>
+</ul></div></div>
+<div class="job"><span class="when">Jul 2025 – Feb 2026</span><div class="what"><h4>Technology Education Program Manager</h4><p class="org">Ken Garff for Good · Salt Lake City</p><ul>
+<li>Coordinated regional education programs, ran coding competitions, and built industry partnerships across Utah before moving into engineering.</li>
+</ul></div></div>
+<h3 style="margin-top:36px">Education</h3>
+<div class="job"><span class="when">2021 – 2025</span><div class="what"><h4>B.S. Software Development</h4><p class="org">University of Utah · Salt Lake City</p><ul>
+<li>Capstone: SOUR, a thrifting marketplace app. Top 8 in the Utah Entrepreneurship Challenge.</li>
+</ul></div></div>
+</div>
+<div class="sk">
+<h3>Skills</h3>
+<dl>
+<dt>Languages</dt><dd><span>Python</span><span>TypeScript</span><span>JavaScript</span><span>Java</span><span>C#</span><span>SQL</span></dd>
+<dt>Frameworks</dt><dd><span>Django</span><span>FastAPI</span><span>Next.js</span><span>React Native</span></dd>
+<dt>Cloud and data</dt><dd><span>AWS</span><span>ECS Fargate</span><span>CloudFormation</span><span>PostgreSQL</span><span>MySQL</span><span>Docker</span><span>GitLab CI/CD</span></dd>
+<dt>AI</dt><dd><span>Ollama</span><span>ChromaDB</span><span>RAG</span><span>Claude Code</span></dd>
+</dl>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+#notes{background:var(--d);color:var(--ink);border-top:2px solid var(--ink);padding:clamp(64px,9vw,120px) 0}
+#notes .lede{font-family:var(--serif);font-size:clamp(24px,2.6vw,32px);line-height:1.2;max-width:680px;margin-top:20px}
+.board{margin-top:44px;background-color:#c48a52;background-image:radial-gradient(rgba(90,45,10,.38) 1px,transparent 1.6px),radial-gradient(rgba(255,232,195,.32) 1px,transparent 1.6px),radial-gradient(rgba(90,45,10,.22) 2px,transparent 2.6px);background-size:11px 11px,17px 17px,29px 29px;background-position:0 0,5px 8px,12px 3px;border:clamp(10px,1.6vw,18px) solid #7a4a26;border-radius:8px;box-shadow:inset 0 0 40px rgba(60,28,8,.55),8px 8px 0 var(--ink);padding:clamp(34px,4.5vw,60px) clamp(18px,3.4vw,48px) clamp(40px,5vw,64px);display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:clamp(36px,4vw,52px) clamp(22px,3vw,40px)}
+.pc{position:relative;aspect-ratio:3/2;border:0;padding:0;background:none;cursor:pointer;transform:rotate(var(--r)) translateY(var(--y));transition:transform .35s cubic-bezier(.3,1.6,.5,1);text-align:left;color:inherit}
+.pc:hover,.pc:focus-visible{transform:rotate(0) translateY(-8px) scale(1.04);z-index:2}
+.pc:focus-visible{outline:4px solid #fff;outline-offset:4px}
+.pin{position:absolute;top:-11px;left:50%;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff 0 13%,var(--pin) 32%,rgba(0,0,0,.45) 100%);box-shadow:3px 5px 4px rgba(40,20,5,.45);z-index:3}
+.ff{position:absolute;inset:0;background:var(--bg) center/cover no-repeat;color:var(--fg);border:7px solid #fffdf6;border-radius:3px;box-shadow:0 12px 20px rgba(40,20,5,.5);padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.ff .tg{align-self:flex-start;font-family:'Caveat',cursive;font-size:22px;line-height:1;padding:2px 10px;border:2px solid currentColor;border-radius:999px}
+.ff .h{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.3vw,30px);line-height:1.05;max-width:78%}
+.ff .greet{display:block;font-family:'Caveat',cursive;font-size:20px;line-height:1;opacity:.9}
+.ff.photo{padding:0;justify-content:flex-end}
+.ff.photo .band{background:#fffdf6;color:var(--ink);padding:10px 14px}
+.ff.photo .tg{position:absolute;top:12px;left:12px;background:#fffdf6;color:var(--ink);border-color:var(--ink)}
+.stamp{position:absolute;top:12px;right:12px;width:54px;height:64px;background:#fffdf6;border:4px dotted var(--bg);outline:2px solid #fffdf6;display:flex;padding:3px;transform:rotate(4deg)}
+.stamp i{flex:1;display:flex;align-items:center;justify-content:center;background:var(--sc);color:#fffdf6;font-style:normal;font-family:var(--big);font-size:24px}
+.pm{position:absolute;right:76px;top:14px;display:flex;align-items:center;gap:4px;opacity:.75;transform:rotate(-8deg);pointer-events:none}
+.pm b{width:58px;height:58px;border:2px solid currentColor;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:9px;font-weight:800;line-height:1.15;text-align:center}
+.pm svg{width:46px;height:30px}
+.pc .pm svg{display:none}
+.pc .pm b{width:52px;height:52px;font-size:8px}
+.howto{margin-top:22px;font-size:15px;font-weight:600}
+</style>
+<section id="notes" aria-labelledby="notesh">
+<div class="wrap">
+<h2 class="h2" id="notesh">Notes</h2>
+<p class="lede">Postcards from production and from the side projects. Pick one off the board.</p>
+<div class="board" id="board"></div>
+</div>
+</section>
+
+<style>
+#pcm{position:fixed;inset:0;z-index:50;background:rgba(22,20,28,.78);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:16px}
+#pcm[hidden]{display:none}
+.big{--h:min(520px,62vw);width:min(780px,94vw);height:var(--h);perspective:1600px}
+.flipper{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.25,.5,1)}
+.flipper.over{transform:rotateY(180deg)}
+.side{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.side.f .ff{padding:clamp(18px,3vw,34px)}
+.side.f .ff .h{display:block;font-size:clamp(34px,5vw,60px)}
+.side.f .stamp{width:84px;height:100px;top:20px;right:20px}
+.side.f .stamp i{font-size:38px}
+.side.f .pm{right:30px;bottom:24px;top:auto}
+.side.b{transform:rotateY(180deg);background:#fffdf6;border-radius:4px;box-shadow:0 16px 30px rgba(0,0,0,.45);display:grid;grid-template-columns:1.45fr 1fr;overflow:hidden;color:var(--ink)}
+.msg{padding:clamp(18px,3vw,34px);overflow:auto;display:flex;flex-direction:column;gap:12px;border-right:2px solid #d8d1c2}
+.msg h3{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.05}
+.msg p{font-size:16px;line-height:1.55}
+.msg .take{font-family:'Caveat',cursive;font-size:clamp(24px,2.6vw,30px);line-height:1.15;color:#b02a0c}
+.addr{position:relative;padding:clamp(18px,3vw,30px);display:flex;flex-direction:column;justify-content:flex-end;gap:14px;font-family:'Caveat',cursive;font-size:clamp(22px,2.4vw,28px);line-height:1.1}
+.addr .stamp{position:absolute;top:18px;right:18px;width:72px;height:86px}
+.addr .stamp i{font-size:32px}
+.addr .pm{position:absolute;top:40px;right:84px;bottom:auto;color:var(--ink)}
+.addr div{border-bottom:2px solid #cfc7b6;padding-bottom:4px}
+.addr small{font-family:Inter,sans-serif;font-size:12px;font-weight:700;color:var(--muted)}
+.pcbar{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.pcbar button{min-height:48px;padding:0 20px;border:2px solid var(--ink);border-radius:999px;background:#fffdf6;font-weight:700}
+.pcbar #pcflip{background:var(--d)}
+@media(max-width:640px){.big{--h:min(560px,calc(100vh - 120px))}.side.b{grid-template-columns:1fr;grid-template-rows:1fr auto}.msg{border-right:0;border-bottom:2px solid #d8d1c2}.addr{padding:10px 18px;gap:4px;font-size:21px}.addr .stamp,.addr .pm{display:none}.side.f .ff .h{display:block;font-size:34px}}
+</style>
+<div id="pcm" hidden role="dialog" aria-modal="true" aria-labelledby="pct">
+<div class="big"><div class="flipper" id="flipper"><div class="side f" id="pcf"></div><div class="side b" id="pcb"></div></div></div>
+<div class="pcbar"><button id="pcflip" type="button">Turn it over</button><button id="pcclose" type="button">Back to the board</button></div>
+</div>
+
+
+<style>
+#off{background:var(--c);color:var(--ink);border-top:2px solid var(--ink);padding:clamp(64px,9vw,120px) 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:26px;margin-top:48px}
+.tile{background:var(--paper);border:2px solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:6px 6px 0 var(--ink);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.tile:nth-child(odd){transform:rotate(-1.5deg)}.tile:nth-child(even){transform:rotate(1.5deg)}
+.tile:hover{transform:rotate(0) translateY(-6px)}
+.tile svg{display:block;width:100%;height:auto;border-bottom:2px solid var(--ink)}
+.tile div{padding:16px 18px 20px}
+.tile h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1}
+.tile p{margin-top:6px}
+</style>
+<section id="off" aria-labelledby="offh">
+<div class="wrap">
+<h2 class="h2" id="offh">Off the clock</h2>
+<div class="tiles">
+<article class="tile" data-art="trails"><div><h3>Trails</h3><p>Colorado-born, Utah-based, and always looking for the next trailhead.</p></div></article>
+<article class="tile" data-art="games"><div><h3>Video games</h3><p>There's always one going, and a backlog that never gets shorter.</p></div></article>
+<article class="tile" data-art="books"><div><h3>Reading</h3><p>Usually halfway through something, with a stack waiting behind it.</p></div></article>
+<article class="tile" data-art="trip"><div><h3>Next trip</h3><p>Prague, Vienna, Salzburg and Munich, ending at Oktoberfest.</p></div></article>
+</div>
+</div>
+</section>
+
+<style>
+#hi{background:var(--ink);color:var(--paper);padding:clamp(72px,10vw,130px) 0 36px}
+#hi .h2{font-size:clamp(84px,18vw,260px);color:var(--a)}
+#hi .lede{font-family:var(--serif);font-size:clamp(26px,3vw,38px);line-height:1.15;max-width:720px;margin-top:20px}
+.mail{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;margin-top:40px}
+.mail a.addr{font-family:var(--serif);font-style:italic;font-size:clamp(30px,5vw,64px);line-height:1;text-decoration-color:var(--a);overflow-wrap:anywhere}
+#copy{min-height:48px;padding:0 20px;border:2px solid var(--paper);border-radius:999px;background:var(--d);color:var(--ink);font-weight:700}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.links a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:2px solid var(--paper);border-radius:999px;font-weight:700;text-decoration:none}
+.links a:hover{background:var(--paper);color:var(--ink)}
+.foot{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;margin-top:96px;padding-top:20px;border-top:2px solid #3a3742;font-size:14px;color:#bdb8ad}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);z-index:40;background:var(--d);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:10px 20px;font-weight:700;opacity:0;transition:.3s;pointer-events:none}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+<footer id="hi" aria-labelledby="hih">
+<div class="wrap">
+<h2 class="h2" id="hih">Say hi.</h2>
+<p class="lede">Talk to me about AI tools, backend systems, a good trail, or the last game that ate your weekend.</p>
+<div class="mail"><a class="addr" href="mailto:adthurgood@gmail.com">adthurgood@gmail.com</a><button id="copy" type="button">Copy email</button></div>
+<div class="links"><a href="https://github.com/ThurgoodAlex" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/alex-thurgood" target="_blank" rel="noopener">LinkedIn ↗</a><a href="resume.pdf" target="_blank" rel="noopener">Résumé PDF ↗</a></div>
+<div class="foot"><span>© 2026 Alex Thurgood · Made in Salt Lake City</span><span id="paintname">Painted in Tomato</span></div>
+</div>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+// art
+const svg = b => `<svg viewBox="0 0 200 100" aria-hidden="true">${b}</svg>`;
+const mtn = (c1, c2) => `<path d="M0 100 L45 42 L75 70 L115 28 L160 72 L200 46 L200 100Z" fill="${c1}"/><path d="M115 28 L127 44 L120 42 L113 48 L105 41Z" fill="#fff"/><path d="M0 100 L60 74 L120 88 L200 70 L200 100Z" fill="${c2}"/>`;
+const ART = {
+  lore: svg(`<rect width="200" height="100" fill="#20233a"/><rect x="24" y="14" width="152" height="74" rx="6" fill="#0f1020" stroke="#3ddc97" stroke-width="2"/><circle cx="36" cy="24" r="3" fill="#ff5a36"/><circle cx="46" cy="24" r="3" fill="#ffc93c"/><circle cx="56" cy="24" r="3" fill="#3ddc97"/><text x="36" y="44" font-family="monospace" font-size="10" fill="#3ddc97">lore › plan approved</text><text x="36" y="58" font-family="monospace" font-size="10" fill="#3ddc97">+ retry(backoff)</text><text x="36" y="70" font-family="monospace" font-size="10" fill="#ff8a8a">- request(url)</text><text x="36" y="82" font-family="monospace" font-size="10" fill="#fff">apply? [y/n] ▍</text>`),
+  wonder: svg(`<rect width="200" height="100" fill="#d8f8ea"/><path d="M0 70 Q50 50 100 72 T200 60 L200 100 L0 100Z" fill="#b5efd6"/><path d="M30 80 C60 40 90 90 120 50 S170 30 178 22" stroke="#16141c" stroke-width="3" stroke-dasharray="6 5" fill="none"/><g fill="#ff5a36" stroke="#16141c" stroke-width="2"><path d="M30 80 c-8 -10 -8 -20 0 -20 c8 0 8 10 0 20z"/><path d="M120 50 c-8 -10 -8 -20 0 -20 c8 0 8 10 0 20z"/><path d="M178 22 c-8 -10 -8 -20 0 -20 c8 0 8 10 0 20z"/></g><circle cx="60" cy="26" r="13" fill="#fff" stroke="#16141c" stroke-width="2"/><path d="M60 16 L64 26 L60 36 L56 26Z" fill="#ff8fcb" stroke="#16141c"/>`),
+  accord: svg(`<rect width="200" height="100" fill="#1d4ed8"/><g stroke="rgba(255,255,255,.18)"><path d="M0 20H200M0 40H200M0 60H200M0 80H200M40 0V100M80 0V100M120 0V100M160 0V100"/></g><g stroke="#fff" stroke-width="2" stroke-dasharray="5 4" fill="none"><path d="M60 64 L100 28 L140 64 Z"/></g><g fill="#1d4ed8" stroke="#fff" stroke-width="3"><circle cx="100" cy="28" r="12"/><circle cx="60" cy="64" r="12"/><circle cx="140" cy="64" r="12"/></g><rect x="128" y="78" width="62" height="16" fill="none" stroke="#ffc93c" stroke-width="2" transform="rotate(-8 160 86)"/><text x="160" y="90" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="800" fill="#ffc93c" transform="rotate(-8 160 86)">DRAFT</text>`),
+  sour: svg(`<rect width="200" height="100" fill="#fff1c7"/><path d="M100 14 c-8 0 -10 10 -2 12 v6 L46 64 h108 L102 32" stroke="#16141c" stroke-width="3" fill="none" stroke-linejoin="round"/><g transform="rotate(-10 120 70)"><path d="M92 56 h62 l14 14 l-14 14 h-62z" fill="#ff8fcb" stroke="#16141c" stroke-width="3"/><circle cx="154" cy="70" r="4" fill="#fff" stroke="#16141c" stroke-width="2"/><text x="122" y="76" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="900" fill="#16141c">SOUR</text></g><text x="36" y="88" font-family="sans-serif" font-size="12" font-weight="800" fill="#16141c">TOP 8</text>`),
+  trails: svg(`<rect width="200" height="100" fill="#cdeefc"/><circle cx="40" cy="24" r="12" fill="#ffc93c"/>${mtn('#3ddc97', '#2bb87b')}<path d="M100 100 C96 90 112 86 108 78 S120 62 116 46" stroke="#fff" stroke-width="3" stroke-dasharray="5 4" fill="none"/>`),
+  games: svg(`<rect width="200" height="100" fill="#ffe08a"/><rect x="48" y="30" width="104" height="48" rx="24" fill="#2b3fe0" stroke="#16141c" stroke-width="3"/><path d="M72 46v16M64 54h16" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="124" cy="48" r="6" fill="#ffc93c" stroke="#16141c" stroke-width="2"/><circle cx="136" cy="60" r="6" fill="#ff8fcb" stroke="#16141c" stroke-width="2"/><g fill="#16141c"><rect x="20" y="16" width="6" height="6"/><rect x="172" y="76" width="6" height="6"/><rect x="176" y="20" width="4" height="4"/></g>`),
+  books: svg(`<rect width="200" height="100" fill="#fff1c7"/><path d="M100 30 C80 20 54 22 40 28 V84 C54 78 80 76 100 86Z" fill="#fff" stroke="#16141c" stroke-width="2"/><path d="M100 30 C120 20 146 22 160 28 V84 C146 78 120 76 100 86Z" fill="#fff" stroke="#16141c" stroke-width="2"/><path d="M50 40c14-4 30-3 42 2M50 52c14-4 30-3 42 2M108 42c12-5 28-6 42-2M108 54c12-5 28-6 42-2" stroke="#9aa0ad" stroke-width="2" fill="none"/><g fill="#ffb100"><path d="M150 10l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"/><path d="M36 8l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z"/></g>`),
+  trip: svg(`<rect width="200" height="100" fill="#d8f8ea"/><path d="M0 22 Q50 34 100 22 T200 22" stroke="#16141c" stroke-width="1.5" fill="none"/><g stroke="#16141c" stroke-width="1"><path d="M14 25 l8 0 l-4 10z" fill="#6fb4ff"/><path d="M38 28 l8 0 l-4 10z" fill="#fff"/><path d="M62 28 l8 0 l-4 10z" fill="#6fb4ff"/><path d="M86 24 l8 0 l-4 10z" fill="#fff"/><path d="M110 22 l8 0 l-4 10z" fill="#6fb4ff"/><path d="M134 26 l8 0 l-4 10z" fill="#fff"/><path d="M158 28 l8 0 l-4 10z" fill="#6fb4ff"/><path d="M182 24 l8 0 l-4 10z" fill="#fff"/></g><rect x="66" y="44" width="40" height="46" rx="4" fill="#ffc93c" stroke="#16141c" stroke-width="2"/><rect x="66" y="40" width="40" height="10" rx="5" fill="#fff" stroke="#16141c" stroke-width="2"/><path d="M106 52 h10 a8 8 0 0 1 0 22 h-10" stroke="#16141c" stroke-width="4" fill="none"/><path d="M140 70 c-12 -18 22 -24 12 -4 c-6 12 -20 4 -12 -4 c8 -8 22 6 10 14" stroke="#b5651d" stroke-width="5" fill="none" stroke-linecap="round"/>`)
+};
+for (const el of document.querySelectorAll('.proj')) el.querySelector('.thumb').innerHTML = ART[el.dataset.art];
+for (const el of document.querySelectorAll('.tile')) el.insertAdjacentHTML('afterbegin', ART[el.dataset.art]);
+
+
+// live clock in Salt Lake City
+function tick() {
+  const d = new Date();
+  const time = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Denver', hour: 'numeric', minute: '2-digit' }).format(d);
+  const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Denver', hour: 'numeric', hourCycle: 'h23', weekday: 'short' }).formatToParts(d);
+  const h = +parts.find(p => p.type === 'hour').value, wd = parts.find(p => p.type === 'weekday').value;
+  const weekend = wd === 'Sat' || wd === 'Sun';
+  let doing = 'probably asleep';
+  if (h >= 7 && h < 9) doing = 'probably making coffee';
+  else if (h >= 9 && h < 17) doing = weekend ? 'probably on a trail' : 'probably shipping something';
+  else if (h >= 17 && h < 20) doing = 'probably tinkering with a side project';
+  else if (h >= 20 && h < 24) doing = 'probably reading or deep in a game';
+  const n = $('now'); n.textContent = "It's ";
+  const s = document.createElement('strong'); s.textContent = time; n.append(s, ` in Salt Lake City. Alex is ${doing}.`);
+}
+tick(); setInterval(tick, 30000);
+
+// draggable letters
+const name = $('name');
+for (const line of name.querySelectorAll('.line')) {
+  line.innerHTML = [...line.textContent].map(ch => `<span aria-hidden="true">${ch}</span>`).join('');
+}
+let drag = null;
+name.addEventListener('pointerdown', e => {
+  const l = e.target.closest('.line > span'); if (!l) return;
+  if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') {
+    l.style.transform = `translateY(-0.18em) rotate(${(Math.random() * 30 - 15).toFixed(0)}deg)`;
+    setTimeout(() => { l.style.transform = ''; }, 260); return;
+  }
+  e.preventDefault(); l.setPointerCapture(e.pointerId);
+  drag = { l, x: e.clientX, y: e.clientY }; l.classList.add('drag');
+});
+name.addEventListener('pointermove', e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  drag.l.style.transform = `translate(${dx}px,${dy}px) rotate(${(dx / 12).toFixed(1)}deg)`;
+});
+const drop = () => {
+  if (!drag) return;
+  drag.l.classList.remove('drag'); drag.l.style.transform = ''; drag = null;
+};
+name.addEventListener('pointerup', drop); name.addEventListener('pointercancel', drop);
+
+
+// footnotes
+for (const b of document.querySelectorAll('.fn')) b.addEventListener('click', () => {
+  const n = $(b.getAttribute('aria-controls')), open = b.getAttribute('aria-expanded') === 'true';
+  b.setAttribute('aria-expanded', String(!open)); n.hidden = open;
+});
+
+// project peek
+const peek = $('peek'), canHover = matchMedia('(hover:hover)');
+for (const p of document.querySelectorAll('.proj')) {
+  p.addEventListener('pointerenter', () => { if (!canHover.matches) return; peek.innerHTML = ART[p.dataset.art]; peek.classList.add('on'); });
+  p.addEventListener('pointerleave', () => peek.classList.remove('on'));
+}
+addEventListener('pointermove', e => { if (peek.classList.contains('on')) { peek.style.left = Math.min(innerWidth - 190, e.clientX + 200) + 'px'; peek.style.top = e.clientY + 'px'; } });
+
+// repaint
+const PAINTS = [
+  { n: 'Tomato', a: '#ff4a1c', oa: '#16141c', b: '#1f3bff', ob: '#ffffff', c: '#ffb3d9', d: '#ffd23f' },
+  { n: 'Pool', a: '#1f3bff', oa: '#ffffff', b: '#ff4a1c', ob: '#16141c', c: '#ffd23f', d: '#ffb3d9' },
+  { n: 'Lemon', a: '#ffd23f', oa: '#16141c', b: '#e6007e', ob: '#ffffff', c: '#a8f0d0', d: '#ff4a1c' },
+  { n: 'Bubblegum', a: '#ff8fcb', oa: '#16141c', b: '#0c7a4d', ob: '#ffffff', c: '#ffd23f', d: '#a8c8ff' }
+];
+let pi = 0;
+try { pi = Math.max(0, PAINTS.findIndex(p => p.n === localStorage.getItem('paint'))); } catch (e) {}
+function paint(i) {
+  const p = PAINTS[i], r = document.documentElement.style;
+  r.setProperty('--a', p.a); r.setProperty('--on-a', p.oa); r.setProperty('--b', p.b); r.setProperty('--on-b', p.ob); r.setProperty('--c', p.c); r.setProperty('--d', p.d);
+  $('paintname').textContent = `Painted in ${p.n}`;
+  try { localStorage.setItem('paint', p.n); } catch (e) {}
+}
+paint(pi);
+$('repaint').addEventListener('click', () => { pi = (pi + 1) % PAINTS.length; paint(pi); toast(`Repainted: ${PAINTS[pi].n}`); });
+
+// copy email
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText('adthurgood@gmail.com'); toast('Email copied'); }
+  catch (e) { toast('adthurgood@gmail.com'); }
+});
+
+// ---------- postcards ----------
+// To pin a new postcard, copy one entry in POSTCARDS and edit it.
+//   tag:      a word or two for the corner, e.g. 'Incident', 'Trip', 'Lore'
+//   greet:    the small line above the title, e.g. 'Greetings from production'
+//   title:    the big text on the front
+//   stamp:    one or two characters for the stamp
+//   color:    'red', 'blue', 'mint', 'pink', 'ink' or 'yellow'
+//   photo:    optional picture for the front, e.g. 'photos/prague.jpg'
+//   from:     optional place for the postmark (defaults to Salt Lake City)
+//   date:     optional date for the postmark, e.g. 'DEC 2026'
+//   body:     the message on the back, one string per paragraph
+//   takeaway: optional handwritten line at the end
+const POSTCARDS = [
+  {
+    tag: 'Incident', greet: 'Greetings from production', title: 'The day 1,500 requests failed', stamp: '!', color: 'red',
+    body: [
+      'A traffic surge hit the platform harder than our two running tasks could handle, and about 1,500 requests failed before things settled. The first job was to stop it: I scaled the ECS service from 2 tasks to 4 with zero downtime.',
+      "The second job was making sure it couldn't happen the same way again. I set up auto-scaling so the service grows on its own, up to 16 tasks, when load climbs."
+    ],
+    takeaway: 'Stopping the bleeding and preventing the next one are two different fixes. Ship both.'
+  },
+  {
+    tag: 'Incident', greet: 'Greetings from production', title: 'Getting back under a 1,000-call quota', stamp: '1K', color: 'blue',
+    body: [
+      'Students search for books when they log their reading, and those searches go through the Google Books API, which allows 1,000 calls a day. We blew past it.',
+      'Three changes fixed it: debouncing search input so we stop firing a call on every keystroke, caching results so the same book is never looked up twice, and alerting so we hear about it before the quota does. Daily calls dropped to under 500.'
+    ],
+    takeaway: "Most quota problems are really 'we're asking the same question too often' problems."
+  },
+  {
+    tag: 'Product', greet: 'Greetings from the backend', title: "One sign-in button, every district's data", stamp: 'ID', color: 'mint',
+    body: [
+      'Schools sign in through either Clever or ClassLink, and every district structures its roster data a little differently. I built both SSO integrations on OAuth and JWT, plus a rostering sync that normalizes each district\'s data into one model.',
+      "The payoff is that onboarding a new school needs no manual account setup. That matters when you're rolling out to 100+ schools with one engineer."
+    ]
+  },
+  {
+    tag: 'Lore', greet: 'Greetings from Lore', title: "Why my coding agent can't write to disk", stamp: '±', color: 'ink',
+    body: [
+      'Most agents are told, in their prompt, to ask before editing files. Prompts can be ignored. In Lore the rule lives in the tool layer instead: every tool that would change a file puts its edit into a diff queue, and only an explicit apply from you writes it.',
+      "That's one of three gates. You review the context it pulled, approve the plan, then review the diff. It's slower than letting an agent run loose, and that's the point."
+    ],
+    takeaway: "If a safety rule matters, it belongs where the model can't talk its way around it."
+  },
+  {
+    tag: 'Lore', greet: 'Greetings from Lore', title: 'Ranking context by where it came from', stamp: '↑', color: 'pink',
+    body: [
+      'Lore retrieves context from four places: code, git commits, docs, and architecture decision records. Not all of it deserves the same trust. A design decision someone wrote down on purpose usually explains more than a random function does.',
+      'So retrieval gets a small boost by source: decision records score highest, then commits, then docs, then code. Code is also chunked along the syntax tree, so the agent sees whole functions and classes instead of arbitrary line windows.'
+    ]
+  }
+];
+const COL = {
+  red: { bg: '#ff4a1c', fg: '#16141c', sc: '#16141c', pin: '#1f3bff' },
+  blue: { bg: '#1f3bff', fg: '#ffffff', sc: '#ff4a1c', pin: '#ffd23f' },
+  mint: { bg: '#3ddc97', fg: '#16141c', sc: '#1f3bff', pin: '#ff4a1c' },
+  pink: { bg: '#ffb3d9', fg: '#16141c', sc: '#ff4a1c', pin: '#1f3bff' },
+  ink: { bg: '#16141c', fg: '#ffd23f', sc: '#ff4a1c', pin: '#ffd23f' },
+  yellow: { bg: '#ffd23f', fg: '#16141c', sc: '#1f3bff', pin: '#ff4a1c' }
+};
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const pmark = c => `<span class="pm" aria-hidden="true"><b>${esc((c.from || 'Salt Lake City').toUpperCase())}<br>${esc(c.date || 'UTAH')}</b><svg viewBox="0 0 46 30"><path d="M0 6q6-5 11 0t12 0t12 0t11 0M0 15q6-5 11 0t12 0t12 0t11 0M0 24q6-5 11 0t12 0t12 0t11 0" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>`;
+const stampHTML = c => `<span class="stamp" aria-hidden="true"><i>${esc(c.stamp || '✉')}</i></span>`;
+const frontHTML = c => {
+  const head = `<span class="greet">${esc(c.greet || 'Greetings from Salt Lake City')}</span><span class="h">${esc(c.title)}</span>`;
+  if (c.photo) return `<span class="ff photo" style="background-image:url('${encodeURI(c.photo)}')"><span class="tg">${esc(c.tag)}</span>${stampHTML(c)}<span class="band">${head}</span></span>`;
+  return `<span class="ff"><span class="tg">${esc(c.tag)}</span>${stampHTML(c)}<span class="hd">${head}</span>${pmark(c)}</span>`;
+};
+const vars = c => { const k = COL[c.color] || COL.red; return `--bg:${k.bg};--fg:${k.fg};--sc:${k.sc};--pin:${k.pin}`; };
+const TILT = [-3, 2.2, -1.4, 3, -2.4, 1.2, -2, 2.6];
+$('board').innerHTML = POSTCARDS.map((c, i) => `<button type="button" class="pc" data-i="${i}" style="--r:${TILT[i % TILT.length]}deg;--y:${(i % 3) * 6}px;${vars(c)}" aria-label="Postcard: ${esc(c.title)}"><span class="pin"></span>${frontHTML(c)}</button>`).join('');
+
+let pcLast = null, pcTimer;
+function flipPC(to) {
+  const fl = $('flipper'), over = to === undefined ? !fl.classList.contains('over') : to;
+  fl.classList.toggle('over', over);
+  $('pcflip').textContent = over ? 'Flip to the front' : 'Turn it over';
+}
+function openPC(i) {
+  const c = POSTCARDS[i]; if (!c) return;
+  pcLast = document.activeElement;
+  const m = $('pcm'); m.setAttribute('style', vars(c));
+  $('pcf').innerHTML = frontHTML(c);
+  $('pcb').innerHTML = `<div class="msg"><h3 id="pct">${esc(c.title)}</h3>${(c.body || []).map(p => `<p>${esc(p)}</p>`).join('')}${c.takeaway ? `<p class="take">${esc(c.takeaway)}</p>` : ''}</div><div class="addr">${stampHTML(c)}${pmark(c)}<small>To</small><div>whoever's reading this</div><small>From</small><div>Alex, ${esc(c.from || 'Salt Lake City')}</div></div>`;
+  flipPC(false); m.hidden = false; $('pcclose').focus();
+  clearTimeout(pcTimer); pcTimer = setTimeout(() => flipPC(true), reduce.matches ? 0 : 450);
+}
+function closePC() { clearTimeout(pcTimer); $('pcm').hidden = true; if (pcLast) pcLast.focus(); }
+$('board').addEventListener('click', e => { const b = e.target.closest('.pc'); if (b) openPC(+b.dataset.i); });
+$('pcflip').addEventListener('click', () => flipPC());
+$('pcclose').addEventListener('click', closePC);
+$('pcm').addEventListener('click', e => { if (e.target.id === 'pcm') closePC(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('pcm').hidden) closePC(); });
+
+// latest book: book.json is refreshed daily from Goodreads by a GitHub Action
+fetch('book.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).then(b => {
+  const el = document.querySelector('.book');
+  if (!b || !b.title || !el) return;
+  const t = el.querySelector('.t'); t.textContent = b.title; t.classList.toggle('long', b.title.length > 22);
+  const au = el.querySelector('.au'); au.textContent = b.author || '';
+  if (b.series) au.append(document.createElement('br'), b.series);
+  const rt = el.querySelector('.rt'), n = Math.max(0, Math.min(5, Math.round(b.rating || 0))), avg = Number(b.avg) || 0;
+  rt.textContent = '';
+  if (n) rt.append(Object.assign(document.createElement('span'), { className: 'st', textContent: '★'.repeat(n) + '☆'.repeat(5 - n) }));
+  if (avg) rt.append(Object.assign(document.createElement('span'), { className: 'av', textContent: `${avg.toFixed(2)} avg on Goodreads` }));
+  rt.hidden = !(n || avg);
+  el.setAttribute('aria-label', `Just finished: ${b.title}${b.author ? ' by ' + b.author : ''}${n ? `, my rating ${n} out of 5` : ''}${avg ? `, ${avg.toFixed(2)} average on Goodreads` : ''}`);
+}).catch(() => {});
+
+// ---------- live feed (the scrolling strip under the cover) ----------
+const GITHUB_USER = 'ThurgoodAlex';
+const SLC = { lat: 40.76, lon: -111.89 };
+const LAUNCH = new Date(2026, 8, 1); // Champion Schools went live in September 2026
+function ago(iso) {
+  const m = Math.round((Date.now() - Date.parse(iso)) / 60000);
+  if (m < 60) return `${Math.max(1, m)} min ago`;
+  const h = Math.round(m / 60); if (h < 24) return `${h} hour${h === 1 ? '' : 's'} ago`;
+  const d = Math.round(h / 24); return `${d} day${d === 1 ? '' : 's'} ago`;
+}
+const WX = c => c === 0 ? 'clear skies' : c <= 2 ? 'mostly clear' : c === 3 ? 'overcast' : c <= 48 ? 'foggy' : c <= 57 ? 'drizzling' : c <= 67 ? 'raining' : c <= 77 ? 'snowing' : c <= 82 ? 'rain showers' : c <= 86 ? 'snow showers' : 'thunderstorms';
+function prodItem() {
+  const n = new Date(), months = (n.getFullYear() - LAUNCH.getFullYear()) * 12 + n.getMonth() - LAUNCH.getMonth();
+  return ['Production', months >= 1 ? `Champion Schools: ${months} month${months === 1 ? '' : 's'} live, 100+ schools` : 'Champion Schools is live in 100+ schools'];
+}
+function noteItem() { const c = POSTCARDS[POSTCARDS.length - 1]; return c ? ['Notes', `Newest postcard: ${c.title}`] : null; }
+function renderFeed(items) {
+  const run = items.filter(Boolean).map(([k, v]) => `<span><b>${esc(k)}</b>${esc(v)}</span><i>✺</i>`).join('');
+  const half = run + run; // repeated so wide screens never show a gap
+  $('mq').innerHTML = half + half;
+}
+async function getJSON(url) {
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 5000);
+  try { const r = await fetch(url, { signal: ctl.signal }); return r.ok ? await r.json() : null; }
+  catch (e) { return null; } finally { clearTimeout(t); }
+}
+async function githubItem() {
+  const ev = await getJSON(`https://api.github.com/users/${GITHUB_USER}/events/public?per_page=30`);
+  const push = Array.isArray(ev) && ev.find(e => e.type === 'PushEvent');
+  if (!push) return ['GitHub', `Building in public at github.com/${GITHUB_USER}`];
+  const repo = push.repo.name.split('/').pop(), commits = (push.payload && push.payload.commits) || [];
+  let msg = commits.length ? String(commits[commits.length - 1].message || '').split('\n')[0] : '';
+  if (msg.length > 48) msg = msg.slice(0, 46).trim() + '…';
+  return ['GitHub', `Pushed to ${repo} ${ago(push.created_at)}${msg ? `: “${msg}”` : ''}`];
+}
+async function weatherItem() {
+  const w = await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${SLC.lat}&longitude=${SLC.lon}&current=temperature_2m,weather_code&temperature_unit=fahrenheit&timezone=America%2FDenver`);
+  const c = w && w.current; if (!c || typeof c.temperature_2m !== 'number') return null;
+  return ['SLC right now', `${Math.round(c.temperature_2m)}°F and ${WX(c.weather_code)}`];
+}
+renderFeed([['GitHub', `Building in public at github.com/${GITHUB_USER}`], prodItem(), noteItem()]);
+Promise.all([githubItem(), weatherItem()]).then(([gh, wx]) => renderFeed([gh, wx, prodItem(), noteItem()]));
+
+let tt;
+function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2200); }
+}
+</script>
+</body>
+</html>
