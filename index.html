@@ -431,17 +431,41 @@ for (const el of document.querySelectorAll('.tile')) el.insertAdjacentHTML('afte
 
 
 // live clock in Salt Lake City
+// What Alex is "probably" doing, by Salt Lake time. Edit freely: each slot picks one line per hour.
+const DOING = {
+  lateNight: ['probably asleep', 'probably asleep (or "one more level")', 'probably asleep, hopefully', 'probably dreaming in Python'],
+  early: ['probably hitting snooze', 'probably still asleep', 'probably not awake yet'],
+  morning: ['probably making coffee', 'probably on his first coffee', 'probably reading the overnight error logs'],
+  mondayMorning: ['probably easing into Monday', 'probably on coffee number two already'],
+  workday: ['probably shipping something', 'probably reviewing a pull request', 'probably deploying', 'probably fixing a bug a teacher found', 'probably deep in the backend', 'probably writing a spec before the code'],
+  lunch: ['probably grabbing lunch', 'probably eating lunch at his desk'],
+  fridayAfternoon: ['probably not deploying (it\'s Friday)', 'probably wrapping up the week', 'probably closing tabs'],
+  evening: ['probably tinkering with Lore', 'probably working on a side project', 'probably making dinner', 'probably out on a walk'],
+  night: ['probably reading', 'probably deep in a game', 'probably reading "one more chapter"', 'probably on a side quest'],
+  weekendMorning: ['probably making breakfast', 'probably heading for a trailhead', 'probably sleeping in'],
+  weekendDay: ['probably on a trail', 'probably out exploring Salt Lake', 'probably playing a video game', 'probably reading somewhere sunny'],
+  sundayEvening: ['probably bracing for Monday', 'probably planning the week', 'probably finishing a book'],
+  christmas: ['probably eating too much', 'probably opening a new book', 'probably playing a new game'],
+  newYearsEve: ['probably counting down to midnight', 'probably writing next year\'s side-project list']
+};
 function tick() {
   const d = new Date();
   const time = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Denver', hour: 'numeric', minute: '2-digit' }).format(d);
-  const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Denver', hour: 'numeric', hourCycle: 'h23', weekday: 'short' }).formatToParts(d);
-  const h = +parts.find(p => p.type === 'hour').value, wd = parts.find(p => p.type === 'weekday').value;
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Denver', hour: 'numeric', hourCycle: 'h23', weekday: 'short', month: 'numeric', day: 'numeric' }).formatToParts(d).map(p => [p.type, p.value]));
+  const h = +parts.hour, wd = parts.weekday, mo = +parts.month, day = +parts.day;
   const weekend = wd === 'Sat' || wd === 'Sun';
-  let doing = 'probably asleep';
-  if (h >= 7 && h < 9) doing = 'probably making coffee';
-  else if (h >= 9 && h < 17) doing = weekend ? 'probably on a trail' : 'probably shipping something';
-  else if (h >= 17 && h < 20) doing = 'probably tinkering with a side project';
-  else if (h >= 20 && h < 24) doing = 'probably reading or deep in a game';
+  let slot = 'lateNight';
+  if (h >= 5 && h < 7) slot = 'early';
+  else if (h >= 7 && h < 9) slot = weekend ? 'weekendMorning' : wd === 'Mon' ? 'mondayMorning' : 'morning';
+  else if (h >= 9 && h < 12) slot = weekend ? (h < 11 ? 'weekendMorning' : 'weekendDay') : 'workday';
+  else if (h >= 12 && h < 13) slot = weekend ? 'weekendDay' : 'lunch';
+  else if (h >= 13 && h < 17) slot = weekend ? 'weekendDay' : wd === 'Fri' && h >= 15 ? 'fridayAfternoon' : 'workday';
+  else if (h >= 17 && h < 20) slot = wd === 'Sun' ? 'sundayEvening' : 'evening';
+  else if (h >= 20) slot = 'night';
+  if (mo === 12 && (day === 24 || day === 25) && h >= 8) slot = 'christmas';
+  if (mo === 12 && day === 31 && h >= 18) slot = 'newYearsEve';
+  const list = DOING[slot], seed = (mo * 31 + day) * 24 + h;
+  const doing = list[seed % list.length];
   const n = $('now'); n.textContent = "It's ";
   const s = document.createElement('strong'); s.textContent = time; n.append(s, ` in Salt Lake City. Alex is ${doing}.`);
 }
