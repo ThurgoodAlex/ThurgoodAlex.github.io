@@ -355,7 +355,7 @@ body,section,header,footer{transition:background-color .6s,color .6s}
 <style>
 #pcm{position:fixed;inset:0;z-index:50;background:rgba(22,20,28,.78);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:16px}
 #pcm[hidden]{display:none}
-.big{--h:min(520px,62vw);width:min(780px,94vw);height:var(--h);perspective:1600px}
+.big{--h:min(580px,62vw,calc(100vh - 110px));width:min(780px,94vw);height:var(--h);perspective:1600px}
 .flipper{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.25,.5,1)}
 .flipper.over{transform:rotateY(180deg)}
 .side{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
@@ -745,6 +745,22 @@ const POSTCARDS = [
       'Lore retrieves context from four places: code, git commits, docs, and architecture decision records. Not all of it deserves the same trust. A design decision someone wrote down on purpose usually explains more than a random function does.',
       'So retrieval gets a small boost by source: decision records score highest, then commits, then docs, then code. Code is also chunked along the syntax tree, so the agent sees whole functions and classes instead of arbitrary line windows.'
     ]
+  },
+  {
+    tag: 'Wonderlust', greet: 'Greetings from Wonderlust', title: 'Every stop has to explain itself', stamp: '?', color: 'yellow',
+    body: [
+      "Every stop in Wonderlust comes with a reason: it's a bookshop, it matches something you said you like, it's open until 8, it's a six-minute walk from the last place. Nobody writes that sentence afterward. It's built from the same points that got the stop picked.",
+      'That makes a bad pick easy to trace. If a stop looks wrong, the reason shows which score put it there, so I know what to fix. A separate checker then goes back over each of my 53 test trips, looking for closed doors, walks that are too long and days that are too full.'
+    ],
+    takeaway: "An explanation is only useful if it's the real reason."
+  },
+  {
+    tag: 'Wonderlust', greet: 'Greetings from Wonderlust', title: "Why my trip planner doesn't use AI to plan", stamp: '<1s', color: 'mint',
+    body: [
+      "Ask a chatbot for three days in Prague and you can get a museum that's closed on Mondays, or a café that doesn't exist. Picking stops that fit the hours in a day is an old math problem with a name, the orienteering problem with time windows. So Wonderlust solves it as one.",
+      'It groups places by area, builds each day by adding whichever stop is most worth the time it takes, then keeps swapping stops while the day gets better. Opening hours and walking limits are rules it has to follow. It runs in your browser in under a second, works offline, and costs me nothing when a stranger plans a trip.'
+    ],
+    takeaway: "If the answer has to obey rules, use something that can't break them."
   }
 ];
 const COL = {
