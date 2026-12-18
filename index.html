@@ -171,7 +171,7 @@ body,section,header,footer{transition:background-color .6s,color .6s}
 </style>
 <section id="work" aria-labelledby="workh">
 <div class="wrap">
-<div class="head"><h2 class="h2" id="workh">The day job</h2><p class="role">Junior Software Developer at Ken Garff for Good<i>Salt Lake City · February 2026 to now</i></p></div>
+<div class="head"><h2 class="h2" id="workh">The day job</h2><p class="role">Junior Software Developer at Kornerstone Administrative Services &amp; Ken Garff for Good<i>Salt Lake City · February 2026 to now</i></p></div>
 <div class="feature">
 <div class="txt">
 <p class="kicker">Utah 2034 Champion Schools</p>
@@ -183,7 +183,7 @@ body,section,header,footer{transition:background-color .6s,color .6s}
 <div><b>~6</b><span>months from zero to launch</span></div>
 <div><b>100+</b><span>schools rostered</span></div>
 <div><b>20K+</b><span>active students</span></div>
-<div><b>18M+</b><span>minutes of reading logged</span></div>
+<div><b>20M+</b><span>minutes of reading logged</span></div>
 </div>
 </div>
 <div class="built">
@@ -192,7 +192,7 @@ body,section,header,footer{transition:background-color .6s,color .6s}
 <article><h3>The product</h3><p>A permission system with six roles, from student to platform admin. Plus the reading features themselves: streaks with backdate validation, goals, challenges, tiered rewards and scoped leaderboards.</p><p class="tools">Django · PostgreSQL · Next.js</p></article>
 <article><h3>Production</h3><p>Bug fixes, new features, and support for the people using it every day. When things broke, I fixed them. Two of those stories are written up in my notes below.</p><p class="tools">On call · Alerting · Incident response</p></article>
 </div>
-<p class="more">Before this I ran technology education programs for the same organization. The full timeline is <a href="#resume">in my résumé below ↓</a></p>
+<p class="more">Before this I ran technology education programs at Ken Garff for Good. The full timeline is <a href="#resume">in my résumé below ↓</a></p>
 </div>
 </section>
 
@@ -210,6 +210,9 @@ body,section,header,footer{transition:background-color .6s,color .6s}
 .proj .meta span{border:2px solid currentColor;border-radius:999px;padding:2px 12px}
 .proj .meta .st{background:var(--d);color:var(--ink);border-color:var(--ink)}
 .proj a{font-weight:700}
+.proj .d .acts{max-width:none}
+.proj .acts{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:18px}
+.proj .pill{color:var(--ink)}
 .thumb{display:none;width:100%;max-width:420px;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
 .thumb svg,#peek svg{display:block;width:100%;height:auto}
 #peek{position:fixed;left:0;top:0;width:340px;border:3px solid var(--ink);border-radius:10px;overflow:hidden;pointer-events:none;z-index:30;opacity:0;transform:translate(-50%,-50%) rotate(-4deg) scale(.8);transition:opacity .2s,transform .25s;box-shadow:8px 8px 0 var(--ink)}
@@ -221,6 +224,16 @@ body,section,header,footer{transition:background-color .6s,color .6s}
 <h2 class="h2" id="projh">On the side</h2>
 <p class="lede">What I build when nobody's asking: tools that explain themselves and leave the last word to a person.</p>
 <div class="list">
+<article class="proj" data-art="wonder">
+<h3>Wonderlust</h3>
+<div class="d">
+<p>An offline-first trip planner for people who travel on their own. Pick a city, your dates and what you're into, and a solver in your browser plans the days around opening hours, meals, your hotel, travel between cities and real walking routes, in under a second. Every stop is a real place from OpenStreetMap, and tells you why it's there.</p>
+<p>I check the solver against a suite of 53 test trips. If a city isn't in there yet, a pipeline on AWS builds it from OpenStreetMap data in minutes. Accounts, sync and share links are optional, and a $20 budget kill switch keeps a busy month from turning into a surprise bill.</p>
+<div class="meta"><span class="st">Live · open source</span><span>TypeScript</span><span>React</span><span>Python</span><span>AWS CDK</span><span>DynamoDB</span><span>OpenStreetMap</span></div>
+<p class="acts"><a class="pill" href="https://wonderlustapp.com/" target="_blank" rel="noopener">Try wonderlustapp.com ↗</a><a href="https://github.com/ThurgoodAlex/wonderlust" target="_blank" rel="noopener">github.com/ThurgoodAlex/wonderlust ↗</a></p>
+</div>
+<div class="thumb"></div>
+</article>
 <article class="proj" data-art="lore">
 <h3>Lore</h3>
 <div class="d">
@@ -228,15 +241,6 @@ body,section,header,footer{transition:background-color .6s,color .6s}
 <p>It indexes your code, git history, docs and architecture decision records, chunks code along the syntax tree instead of by line count, and ranks what it retrieves by where it came from.</p>
 <div class="meta"><span class="st">Active · open source</span><span>Python</span><span>Textual</span><span>Ollama</span><span>ChromaDB</span><span>tree-sitter</span></div>
 <p style="margin-top:14px"><a href="https://github.com/ThurgoodAlex/lore" target="_blank" rel="noopener">github.com/ThurgoodAlex/lore ↗</a></p>
-</div>
-<div class="thumb"></div>
-</article>
-<article class="proj" data-art="wonder">
-<h3>Wonderlust</h3>
-<div class="d">
-<p>A trip planner for people who travel solo and off the usual path. Describe a trip and get a draft right away, where every stop explains why it's there. Finished trips turn into zine-style cards you can share.</p>
-<p>I'm rebuilding it around a planner that works out the trip itself, with AI as an optional extra on top.</p>
-<div class="meta"><span class="st">Rebuilding</span><span>Next.js</span><span>TypeScript</span><span>FastAPI</span><span>PostgreSQL</span><span>OpenStreetMap</span></div>
 </div>
 <div class="thumb"></div>
 </article>
@@ -285,11 +289,15 @@ body,section,header,footer{transition:background-color .6s,color .6s}
 <div class="cv">
 <div class="tl">
 <h3>Experience</h3>
-<div class="job"><span class="when">Feb 2026 – now</span><div class="what"><h4>Junior Software Developer</h4><p class="org">Ken Garff for Good · Salt Lake City</p><ul>
-<li>Built most of the Django backend and the AWS infrastructure for Utah 2034 Champion Schools: 100+ schools rostered, 20K+ active students, 18M+ reading minutes.</li>
-<li>Set up dev, staging and production AWS accounts for an ECS Fargate platform in CloudFormation, with OIDC-based CI/CD and student-data safeguards for FERPA, COPPA and CIPA.</li>
-<li>Built Clever and ClassLink single sign-on and a rostering sync that lets districts onboard with no manual account setup.</li>
-<li>Own production since launch, including two incidents: a traffic surge and an API quota overrun.</li>
+<div class="job"><span class="when">Feb 2026 – now</span><div class="what"><h4>Junior Software Developer</h4><p class="org">Kornerstone Administrative Services &amp; Ken Garff for Good · Salt Lake City</p><ul>
+<li>Took Utah 2034 Champion Schools, the literacy platform for the Utah 2034 Olympic and Paralympic Winter Games, from zero to launch in 6 months, building most of the Django backend and AWS infrastructure.</li>
+<li>Launched September 2026: 100+ schools rostered, 20M+ reading minutes, 20K+ active students.</li>
+<li>Deployed a multi-account AWS setup (ECS Fargate, CloudFormation) with OIDC-based CI/CD, cross-account RDS re-encryption, and student-data safeguards for FERPA, COPPA and CIPA.</li>
+<li>Built Clever and ClassLink single sign-on with OAuth and JWT, and a rostering sync that normalizes each district's data, so schools onboard with no manual account setup.</li>
+<li>Designed a six-role permission system and built streaks, goals, challenges and leaderboards.</li>
+<li>Own production support, bug fixes and new features as the technical contact for teachers and staff.</li>
+<li>Resolved two production incidents: built auto-scaling to 16 tasks after a surge caused about 1,500 failed requests, and cut Google Books API calls from 1,000+ a day to under 500 with caching.</li>
+<li>Moved internally from Ken Garff for Good to Kornerstone in October 2026, in the same role.</li>
 </ul></div></div>
 <div class="job"><span class="when">Jul 2025 – Feb 2026</span><div class="what"><h4>Technology Education Program Manager</h4><p class="org">Ken Garff for Good · Salt Lake City</p><ul>
 <li>Coordinated regional education programs, ran coding competitions, and built industry partnerships across Utah before moving into engineering.</li>
