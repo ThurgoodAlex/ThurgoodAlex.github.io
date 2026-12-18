@@ -71,7 +71,11 @@ body,section,header,footer{transition:background-color .6s,color .6s}
 .name .line{display:block}
 .sub{font-family:var(--serif);font-size:clamp(26px,3.6vw,44px);line-height:1.12;max-width:760px;margin:28px 0 0}
 .sub em{background:var(--paper);color:var(--ink);padding:0 .2em;font-style:italic}
-.cur{font-size:16px;margin-top:20px;display:inline-block;border-top:2px solid currentColor;padding-top:10px}
+.cur{font-size:16px;margin-top:20px;display:inline-flex;gap:.4em;border-top:2px solid currentColor;padding-top:10px}
+.cur b{flex:none}
+.cur .opts{display:grid}
+.cur .opts span{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .35s,transform .35s,visibility 0s .35s}
+.cur .opts .on{opacity:1;visibility:visible;transform:none;transition:opacity .35s .2s,transform .35s .2s,visibility 0s .2s}
 .stk{position:absolute;z-index:2;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px;box-shadow:3px 3px 0 var(--ink)}
 .book{position:absolute;right:7%;top:5%;z-index:2;display:block;transform:rotate(7deg);transition:transform .35s cubic-bezier(.3,1.6,.5,1);color:var(--ink)}
 .book:hover{transform:rotate(-2deg) translateY(-10px) scale(1.08)}
@@ -96,7 +100,7 @@ body,section,header,footer{transition:background-color .6s,color .6s}
 <p class="kicker">Issue no. 1 · Salt Lake City</p>
 <h1 class="name" id="name" aria-label="Alex Thurgood"><span class="line">Alex</span><span class="line">Thurgood</span></h1>
 <p class="sub">is a software engineer in Salt Lake City who built a literacy platform for <em>20,000+ Utah students</em> and builds AI that shows its work.</p>
-<p class="cur"><b>Currently:</b> keeping 100+ schools online and teaching Lore new tricks.</p>
+<p class="cur" id="cur"><b>Currently:</b><span class="opts"><span class="on">keeping 100+ schools online.</span></span></p>
 <!-- Just finished: change the title and author below when you finish your next book -->
 <div class="book" aria-label="Just finished: Bloody Sands by Andrew Givler, my rating 4 out of 5"><span class="lbl">Just finished</span><div class="cov"><span class="t">Bloody Sands</span><span class="au">Andrew Givler<br>Ironbound, book 3</span><span class="rt"><span class="st">★★★★☆</span></span></div></div>
 <span class="stk s2">from Colorado</span>
@@ -630,6 +634,35 @@ function tick() {
 }
 tick(); setInterval(tick, 30000);
 
+// "Currently:" on the cover. Add, remove or reorder lines here; the cover rotates through them.
+// {book} becomes the latest book from book.json. Lines marked winter only show December through March.
+const CURRENTLY = [
+  'keeping 100+ schools online.',
+  'adding more cities to Wonderlust.',
+  'writing the spec for Accord before any of the Go.',
+  'planning a real trip with Wonderlust: Prague to Munich.',
+  'deciding what to read after {book}.',
+  { winter: 'keeping an eye on the snow report at Snowbird.' }
+];
+{
+  const box = document.querySelector('#cur .opts');
+  const mo = +new Intl.DateTimeFormat('en-US', { timeZone: 'America/Denver', month: 'numeric' }).format(new Date());
+  const lines = CURRENTLY.map(l => typeof l === 'string' ? l : (mo === 12 || mo <= 3) ? l.winter : '').filter(Boolean);
+  box.replaceChildren(...lines.map(l => {
+    const s = document.createElement('span'), [pre, post] = l.split('{book}');
+    s.append(pre);
+    if (post !== undefined) s.append(Object.assign(document.createElement('i'), { className: 'curbook', textContent: document.querySelector('.book .t').textContent }), post);
+    return s;
+  }));
+  // with reduced motion on, show one line per visit instead of rotating
+  let ci = reduce.matches ? Math.floor(Math.random() * lines.length) : 0, hold = false;
+  const show = () => [...box.children].forEach((el, i) => el.classList.toggle('on', i === ci));
+  show();
+  $('cur').addEventListener('pointerenter', () => { hold = true; });
+  $('cur').addEventListener('pointerleave', () => { hold = false; });
+  setInterval(() => { if (hold || reduce.matches || document.hidden) return; ci = (ci + 1) % lines.length; show(); }, 4500);
+}
+
 // draggable letters
 const name = $('name');
 for (const line of name.querySelectorAll('.line')) {
@@ -809,7 +842,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && !$('pcm').hidden) c
 fetch('book.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).then(b => {
   const el = document.querySelector('.book');
   if (!b || !b.title || !el) return;
-  const t = el.querySelector('.t'); t.textContent = b.title; t.classList.toggle('long', b.title.length > 22);
+  const t = el.querySelector('.t'); t.textContent = b.title; document.querySelectorAll('.curbook').forEach(c => { c.textContent = b.title; }); t.classList.toggle('long', b.title.length > 22);
   const au = el.querySelector('.au'); au.textContent = b.author || '';
   if (b.series) au.append(document.createElement('br'), b.series);
   const rt = el.querySelector('.rt'), n = Math.max(0, Math.min(5, Math.round(b.rating || 0))), avg = Number(b.avg) || 0;

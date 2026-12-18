@@ -31,6 +31,11 @@ From then on it checks once a day. When you mark a book as read on Goodreads, th
 
 Add postcards to the Notes board by editing the `POSTCARDS` list near the bottom of `index.html`. Photos go in a `photos/` folder.
 
+## "Currently" line
+
+The line on the cover rotates through the `CURRENTLY` list in `index.html`. Add, remove or reorder lines there.
+`{book}` fills in the latest book, and lines marked `winter` only show December through March.
+
 ## Live feed
 
 The scrolling strip under the cover pulls live items when the page loads:
