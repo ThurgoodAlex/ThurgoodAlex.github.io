@@ -204,7 +204,7 @@ body,section,header,footer{transition:background-color .6s,color .6s}
 #projects{background:var(--b);color:var(--on-b);border-top:2px solid var(--ink);padding:clamp(64px,9vw,120px) 0}
 #projects .lede{font-family:var(--serif);font-size:clamp(24px,2.6vw,32px);line-height:1.2;max-width:680px;margin-top:20px}
 .list{margin-top:48px;border-top:2px solid currentColor}
-.proj{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:flex-start;padding:30px 0;border-bottom:2px solid currentColor;position:relative}
+.proj{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:flex-start;padding:clamp(44px,5vw,64px) 0;border-bottom:2px solid currentColor;position:relative}
 .proj h3{flex:0 0 auto;width:min(100%,420px);font-family:var(--big);font-weight:400;font-size:clamp(44px,5.6vw,80px);line-height:.9;text-transform:uppercase;transition:transform .25s}
 .proj:hover h3{transform:translateX(12px);font-style:italic}
 .proj .d{flex:1 1 360px}
@@ -806,6 +806,30 @@ const POSTCARDS = [
       'It groups places by area, builds each day by adding whichever stop is most worth the time it takes, then keeps swapping stops while the day gets better. Opening hours and walking limits are rules it has to follow. It runs in your browser in under a second, works offline, and costs me nothing when a stranger plans a trip.'
     ],
     takeaway: "If the answer has to obey rules, use something that can't break them."
+  },
+  {
+    tag: 'Orrow', greet: 'Greetings from Orrow', title: 'It started with one villager', stamp: '1', color: 'blue',
+    body: [
+      "Orrow is a whole planet now, but it began as a text-only Python script with one person in it. Tamsin was 30 and had 3 food. A good year fed her, a bad year didn't, and she died when she ran out. I wrote that part by hand, and grew it to a village of 20.",
+      "Every event in it keeps the id of the event that caused it. So when someone dies, I can walk back: she starved, because a neighbor wouldn't share, because the harvest was bad. I wrote my own random number generator too, so the same seed always tells the same story."
+    ],
+    takeaway: "If you can't ask it why, it's just random."
+  },
+  {
+    tag: 'Orrow', greet: 'Greetings from Orrow', title: "The army that hadn't heard about the peace", stamp: '✉', color: 'red',
+    body: [
+      "In Orrow, news walks. A letter takes a year to cross each valley, and until it arrives, people act on what they last heard. I wrote the letters by hand. AI built the armies on top of them.",
+      "In one world, a village sends an army over the hills because of a wedding insult. It makes peace a year later and sends someone to call the army back, but the messenger never finds it. The army attacks a village that already thinks the war is over. Ask the game why, and it leads all the way back to an earthquake 70 years earlier. That was you."
+    ],
+    takeaway: 'Nobody scripted that. It fell out of the rules.'
+  },
+  {
+    tag: 'Orrow', greet: 'Greetings from Orrow', title: 'Rain, silence, rain, silence', stamp: '430', color: 'pink',
+    body: [
+      "I played one world for 430 years and noticed I was stuck: send rain, rest, send rain, rest. So I had AI play hundreds of games and measure it. Even for a player who mixes things up, 71% of the choices were rain or silence.",
+      'There were two causes. Mining villages drained my strength too fast to do anything else, and the famine warning cried wolf even when a friendly village could send food. Fixing both brought it down to 48%. I also asked for a new kind of turn, where you can spend your strength on several acts at once.'
+    ],
+    takeaway: 'Playing it told me something was wrong. Measuring it told me what.'
   }
 ];
 const COL = {
