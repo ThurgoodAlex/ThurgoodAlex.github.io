@@ -217,11 +217,14 @@ body,section,header,footer{transition:background-color .6s,color .6s}
 .proj .d .acts{max-width:none}
 .proj .acts{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:18px}
 .proj .pill{color:var(--ink)}
-.thumb{display:none;width:100%;max-width:420px;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
-.thumb svg,#peek svg{display:block;width:100%;height:auto}
-#peek{position:fixed;left:0;top:0;width:340px;border:3px solid var(--ink);border-radius:10px;overflow:hidden;pointer-events:none;z-index:30;opacity:0;transform:translate(-50%,-50%) rotate(-4deg) scale(.8);transition:opacity .2s,transform .25s;box-shadow:8px 8px 0 var(--ink)}
-#peek.on{opacity:1;transform:translate(-50%,-50%) rotate(-4deg) scale(1)}
-@media (hover:none){.thumb{display:block}#peek{display:none}}
+.thumb{width:100%;max-width:420px;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.thumb svg{display:block;width:100%;height:auto}
+/* with a mouse and enough room, the picture pops up under the title, clear of the text */
+@media (hover:hover) and (min-width:920px){
+.proj{min-height:calc(clamp(44px,5vw,64px) + clamp(44px,5.6vw,80px)*.9 + 200px)}
+.thumb{position:absolute;left:28px;top:calc(clamp(44px,5vw,64px) + clamp(44px,5.6vw,80px)*.9 + 24px);width:264px;border-width:3px;border-radius:10px;box-shadow:8px 8px 0 var(--ink);pointer-events:none;opacity:0;transform:rotate(-4deg) scale(.8);transition:opacity .2s,transform .25s}
+.proj:hover .thumb,.proj:focus-within .thumb{opacity:1;transform:rotate(-4deg)}
+}
 </style>
 <section id="projects" aria-labelledby="projh">
 <div class="wrap">
@@ -278,7 +281,6 @@ body,section,header,footer{transition:background-color .6s,color .6s}
 </div>
 </div>
 </section>
-<div id="peek" aria-hidden="true"></div>
 
 <style>
 #resume{background:var(--paper);border-top:2px solid var(--ink);padding:clamp(64px,9vw,120px) 0}
@@ -707,14 +709,6 @@ for (const b of document.querySelectorAll('.fn')) b.addEventListener('click', ()
   const n = $(b.getAttribute('aria-controls')), open = b.getAttribute('aria-expanded') === 'true';
   b.setAttribute('aria-expanded', String(!open)); n.hidden = open;
 });
-
-// project peek
-const peek = $('peek'), canHover = matchMedia('(hover:hover)');
-for (const p of document.querySelectorAll('.proj')) {
-  p.addEventListener('pointerenter', () => { if (!canHover.matches) return; peek.innerHTML = ART[p.dataset.art]; peek.classList.add('on'); });
-  p.addEventListener('pointerleave', () => peek.classList.remove('on'));
-}
-addEventListener('pointermove', e => { if (peek.classList.contains('on')) { peek.style.left = Math.min(innerWidth - 190, e.clientX + 200) + 'px'; peek.style.top = e.clientY + 'px'; } });
 
 // repaint
 const PAINTS = [
