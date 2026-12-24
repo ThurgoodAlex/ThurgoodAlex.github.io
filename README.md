@@ -38,8 +38,8 @@ The line on the cover rotates through the `CURRENTLY` list in `index.html`. Add,
 
 ## Live feed
 
-The scrolling strip under the cover pulls live items when the page loads:
-your latest public GitHub push (from api.github.com), the current Salt Lake City weather (from open-meteo.com),
+The scrolling strip under the cover pulls live items when the page loads, and again every 10 minutes while it stays open:
+your newest public commit on GitHub (from api.github.com), the current Salt Lake City weather (from open-meteo.com),
 how long Champion Schools has been live, and the newest postcard (the last entry in `POSTCARDS`).
 If GitHub or the weather service doesn't answer, it shows fallback items instead. Change the GitHub user
 or the city at the top of the "live feed" block in `index.html`.

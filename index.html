@@ -204,7 +204,7 @@ body,section,header,footer{transition:background-color .6s,color .6s}
 #projects{background:var(--b);color:var(--on-b);border-top:2px solid var(--ink);padding:clamp(64px,9vw,120px) 0}
 #projects .lede{font-family:var(--serif);font-size:clamp(24px,2.6vw,32px);line-height:1.2;max-width:680px;margin-top:20px}
 .list{margin-top:48px;border-top:2px solid currentColor}
-.proj{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:flex-start;padding:30px 0;border-bottom:2px solid currentColor;position:relative}
+.proj{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:flex-start;padding:clamp(44px,5vw,64px) 0;border-bottom:2px solid currentColor;position:relative}
 .proj h3{flex:0 0 auto;width:min(100%,420px);font-family:var(--big);font-weight:400;font-size:clamp(44px,5.6vw,80px);line-height:.9;text-transform:uppercase;transition:transform .25s}
 .proj:hover h3{transform:translateX(12px);font-style:italic}
 .proj .d{flex:1 1 360px}
@@ -217,11 +217,14 @@ body,section,header,footer{transition:background-color .6s,color .6s}
 .proj .d .acts{max-width:none}
 .proj .acts{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:18px}
 .proj .pill{color:var(--ink)}
-.thumb{display:none;width:100%;max-width:420px;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
-.thumb svg,#peek svg{display:block;width:100%;height:auto}
-#peek{position:fixed;left:0;top:0;width:340px;border:3px solid var(--ink);border-radius:10px;overflow:hidden;pointer-events:none;z-index:30;opacity:0;transform:translate(-50%,-50%) rotate(-4deg) scale(.8);transition:opacity .2s,transform .25s;box-shadow:8px 8px 0 var(--ink)}
-#peek.on{opacity:1;transform:translate(-50%,-50%) rotate(-4deg) scale(1)}
-@media (hover:none){.thumb{display:block}#peek{display:none}}
+.thumb{width:100%;max-width:420px;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.thumb svg{display:block;width:100%;height:auto}
+/* with a mouse and enough room, the picture pops up under the title, clear of the text */
+@media (hover:hover) and (min-width:920px){
+.proj{min-height:calc(clamp(44px,5vw,64px) + clamp(44px,5.6vw,80px)*.9 + 200px)}
+.thumb{position:absolute;left:28px;top:calc(clamp(44px,5vw,64px) + clamp(44px,5.6vw,80px)*.9 + 24px);width:264px;border-width:3px;border-radius:10px;box-shadow:8px 8px 0 var(--ink);pointer-events:none;opacity:0;transform:rotate(-4deg) scale(.8);transition:opacity .2s,transform .25s}
+.proj:hover .thumb,.proj:focus-within .thumb{opacity:1;transform:rotate(-4deg)}
+}
 </style>
 <section id="projects" aria-labelledby="projh">
 <div class="wrap">
@@ -235,6 +238,17 @@ body,section,header,footer{transition:background-color .6s,color .6s}
 <p>I check the solver against a suite of 53 test trips. If a city isn't in there yet, a pipeline on AWS builds it from OpenStreetMap data in minutes. Accounts, sync and share links are optional, and a $20 budget kill switch keeps a busy month from turning into a surprise bill.</p>
 <div class="meta"><span class="st">Live · open source</span><span>TypeScript</span><span>React</span><span>Python</span><span>AWS CDK</span><span>DynamoDB</span><span>OpenStreetMap</span></div>
 <p class="acts"><a class="pill" href="https://wonderlustapp.com/" target="_blank" rel="noopener">Try wonderlustapp.com ↗</a><a href="https://github.com/ThurgoodAlex/wonderlust" target="_blank" rel="noopener">github.com/ThurgoodAlex/wonderlust ↗</a></p>
+</div>
+<div class="thumb"></div>
+</article>
+<article class="proj" data-art="orrow">
+<h3>Orrow</h3>
+<div class="d">
+<p>A browser game where you're a living planet and a civilization is growing on you. Send rain, shake the ground or stay silent, then let ten years go by. People make up their own reasons for what you did, and turn them into customs, trade, feuds and wars.</p>
+<p>Every event remembers what caused it, so you can ask "Why?" and follow the answer back through the years. The same seed and the same acts always give the same history.</p>
+<p>I designed the game and wrote the first village simulation by hand, along with its random number generator and the way news travels between valleys. AI wrote the rest under my direction.</p>
+<div class="meta"><span class="st">Playable · open source</span><span>Python</span><span>JavaScript</span><span>Pyodide</span><span>Canvas</span></div>
+<p class="acts"><a class="pill" href="https://alexthurgood.com/orrow/world.html" target="_blank" rel="noopener">Play Orrow ↗</a><a href="https://github.com/ThurgoodAlex/orrow" target="_blank" rel="noopener">github.com/ThurgoodAlex/orrow ↗</a></p>
 </div>
 <div class="thumb"></div>
 </article>
@@ -267,7 +281,6 @@ body,section,header,footer{transition:background-color .6s,color .6s}
 </div>
 </div>
 </section>
-<div id="peek" aria-hidden="true"></div>
 
 <style>
 #resume{background:var(--paper);border-top:2px solid var(--ink);padding:clamp(64px,9vw,120px) 0}
@@ -579,6 +592,7 @@ const mtn = (c1, c2) => `<path d="M0 100 L45 42 L75 70 L115 28 L160 72 L200 46 L
 const ART = {
   lore: svg(`<rect width="200" height="100" fill="#20233a"/><rect x="24" y="14" width="152" height="74" rx="6" fill="#0f1020" stroke="#3ddc97" stroke-width="2"/><circle cx="36" cy="24" r="3" fill="#ff5a36"/><circle cx="46" cy="24" r="3" fill="#ffc93c"/><circle cx="56" cy="24" r="3" fill="#3ddc97"/><text x="36" y="44" font-family="monospace" font-size="10" fill="#3ddc97">lore › plan approved</text><text x="36" y="58" font-family="monospace" font-size="10" fill="#3ddc97">+ retry(backoff)</text><text x="36" y="70" font-family="monospace" font-size="10" fill="#ff8a8a">- request(url)</text><text x="36" y="82" font-family="monospace" font-size="10" fill="#fff">apply? [y/n] ▍</text>`),
   wonder: svg(`<rect width="200" height="100" fill="#d8f8ea"/><path d="M0 70 Q50 50 100 72 T200 60 L200 100 L0 100Z" fill="#b5efd6"/><path d="M30 80 C60 40 90 90 120 50 S170 30 178 22" stroke="#16141c" stroke-width="3" stroke-dasharray="6 5" fill="none"/><g fill="#ff5a36" stroke="#16141c" stroke-width="2"><path d="M30 80 c-8 -10 -8 -20 0 -20 c8 0 8 10 0 20z"/><path d="M120 50 c-8 -10 -8 -20 0 -20 c8 0 8 10 0 20z"/><path d="M178 22 c-8 -10 -8 -20 0 -20 c8 0 8 10 0 20z"/></g><circle cx="60" cy="26" r="13" fill="#fff" stroke="#16141c" stroke-width="2"/><path d="M60 16 L64 26 L60 36 L56 26Z" fill="#ff8fcb" stroke="#16141c"/>`),
+  orrow: svg(`<rect width="200" height="100" fill="#231a3d"/><rect x="60" y="10" width="80" height="80" fill="#2f6fb0"/><path d="M58 34 Q76 28 84 42 Q104 34 112 48 Q108 62 92 60 Q88 78 72 86 L56 80Z" fill="#5fa04a"/><path d="M118 66 Q130 58 142 64 L138 84 Q122 84 118 66Z" fill="#4c8a4a"/><path d="M60 8 H140 V20 Q120 28 100 22 T60 24Z" fill="#fff"/><path d="M70 58 l7 -11 l7 11z" fill="#7a5a8c"/><path d="M77 47 l3 5 h-6z" fill="#fff"/><circle cx="100" cy="50" r="60" fill="none" stroke="#231a3d" stroke-width="40"/><g stroke-width="6" stroke-linecap="round" fill="none"><path d="M8 22 Q28 12 48 20M4 52 Q20 42 38 48M14 84 Q32 74 52 82" stroke="#2d3a78"/><path d="M152 16 Q172 8 192 18M162 48 Q180 40 196 50M148 84 Q170 74 190 84" stroke="#56347a"/></g><g fill="#fff"><circle cx="30" cy="34" r="1.3"/><circle cx="56" cy="10" r="1.3"/><circle cx="24" cy="68" r="1.3"/><circle cx="146" cy="32" r="1.3"/><circle cx="178" cy="30" r="1.3"/><circle cx="170" cy="66" r="1.3"/></g><circle cx="100" cy="50" r="40" fill="none" stroke="#16141c" stroke-width="2"/><path d="M99 51 L127 71" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3"/><g fill="#ffd23f" stroke="#16141c"><circle cx="99" cy="51" r="3.5"/><circle cx="127" cy="71" r="3.5"/><circle cx="120" cy="32" r="3"/></g>`),
   accord: svg(`<rect width="200" height="100" fill="#1d4ed8"/><g stroke="rgba(255,255,255,.18)"><path d="M0 20H200M0 40H200M0 60H200M0 80H200M40 0V100M80 0V100M120 0V100M160 0V100"/></g><g stroke="#fff" stroke-width="2" stroke-dasharray="5 4" fill="none"><path d="M60 64 L100 28 L140 64 Z"/></g><g fill="#1d4ed8" stroke="#fff" stroke-width="3"><circle cx="100" cy="28" r="12"/><circle cx="60" cy="64" r="12"/><circle cx="140" cy="64" r="12"/></g><rect x="128" y="78" width="62" height="16" fill="none" stroke="#ffc93c" stroke-width="2" transform="rotate(-8 160 86)"/><text x="160" y="90" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="800" fill="#ffc93c" transform="rotate(-8 160 86)">DRAFT</text>`),
   sour: svg(`<rect width="200" height="100" fill="#fff1c7"/><path d="M100 14 c-8 0 -10 10 -2 12 v6 L46 64 h108 L102 32" stroke="#16141c" stroke-width="3" fill="none" stroke-linejoin="round"/><g transform="rotate(-10 120 70)"><path d="M92 56 h62 l14 14 l-14 14 h-62z" fill="#ff8fcb" stroke="#16141c" stroke-width="3"/><circle cx="154" cy="70" r="4" fill="#fff" stroke="#16141c" stroke-width="2"/><text x="122" y="76" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="900" fill="#16141c">SOUR</text></g><text x="36" y="88" font-family="sans-serif" font-size="12" font-weight="800" fill="#16141c">TOP 8</text>`),
   trails: svg(`<rect width="200" height="100" fill="#cdeefc"/><circle cx="40" cy="24" r="12" fill="#ffc93c"/>${mtn('#3ddc97', '#2bb87b')}<path d="M100 100 C96 90 112 86 108 78 S120 62 116 46" stroke="#fff" stroke-width="3" stroke-dasharray="5 4" fill="none"/>`),
@@ -696,14 +710,6 @@ for (const b of document.querySelectorAll('.fn')) b.addEventListener('click', ()
   b.setAttribute('aria-expanded', String(!open)); n.hidden = open;
 });
 
-// project peek
-const peek = $('peek'), canHover = matchMedia('(hover:hover)');
-for (const p of document.querySelectorAll('.proj')) {
-  p.addEventListener('pointerenter', () => { if (!canHover.matches) return; peek.innerHTML = ART[p.dataset.art]; peek.classList.add('on'); });
-  p.addEventListener('pointerleave', () => peek.classList.remove('on'));
-}
-addEventListener('pointermove', e => { if (peek.classList.contains('on')) { peek.style.left = Math.min(innerWidth - 190, e.clientX + 200) + 'px'; peek.style.top = e.clientY + 'px'; } });
-
 // repaint
 const PAINTS = [
   { n: 'Tomato', a: '#ff4a1c', oa: '#16141c', b: '#1f3bff', ob: '#ffffff', c: '#ffb3d9', d: '#ffd23f' },
@@ -794,6 +800,30 @@ const POSTCARDS = [
       'It groups places by area, builds each day by adding whichever stop is most worth the time it takes, then keeps swapping stops while the day gets better. Opening hours and walking limits are rules it has to follow. It runs in your browser in under a second, works offline, and costs me nothing when a stranger plans a trip.'
     ],
     takeaway: "If the answer has to obey rules, use something that can't break them."
+  },
+  {
+    tag: 'Orrow', greet: 'Greetings from Orrow', title: 'It started with one villager', stamp: '1', color: 'blue',
+    body: [
+      "Orrow is a whole planet now, but it began as a text-only Python script with one person in it. Tamsin was 30 and had 3 food. A good year fed her, a bad year didn't, and she died when she ran out. I wrote that part by hand, and grew it to a village of 20.",
+      "Every event in it keeps the id of the event that caused it. So when someone dies, I can walk back: she starved, because a neighbor wouldn't share, because the harvest was bad. I wrote my own random number generator too, so the same seed always tells the same story."
+    ],
+    takeaway: "If you can't ask it why, it's just random."
+  },
+  {
+    tag: 'Orrow', greet: 'Greetings from Orrow', title: "The army that hadn't heard about the peace", stamp: '✉', color: 'red',
+    body: [
+      "In Orrow, news walks. A letter takes a year to cross each valley, and until it arrives, people act on what they last heard. I wrote the letters by hand. AI built the armies on top of them.",
+      "In one world, a village sends an army over the hills because of a wedding insult. It makes peace a year later and sends someone to call the army back, but the messenger never finds it. The army attacks a village that already thinks the war is over. Ask the game why, and it leads all the way back to an earthquake 70 years earlier. That was you."
+    ],
+    takeaway: 'Nobody scripted that. It fell out of the rules.'
+  },
+  {
+    tag: 'Orrow', greet: 'Greetings from Orrow', title: 'Rain, silence, rain, silence', stamp: '430', color: 'pink',
+    body: [
+      "I played one world for 430 years and noticed I was stuck: send rain, rest, send rain, rest. So I had AI play hundreds of games and measure it. Even for a player who mixes things up, 71% of the choices were rain or silence.",
+      'There were two causes. Mining villages drained my strength too fast to do anything else, and the famine warning cried wolf even when a friendly village could send food. Fixing both brought it down to 48%. I also asked for a new kind of turn, where you can spend your strength on several acts at once.'
+    ],
+    takeaway: 'Playing it told me something was wrong. Measuring it told me what.'
   }
 ];
 const COL = {
@@ -879,22 +909,36 @@ async function getJSON(url) {
   try { const r = await fetch(url, { signal: ctl.signal }); return r.ok ? await r.json() : null; }
   catch (e) { return null; } finally { clearTimeout(t); }
 }
+// GitHub's activity feed can leave out pushes, so ask the repos themselves for their newest commits.
 async function githubItem() {
-  const ev = await getJSON(`https://api.github.com/users/${GITHUB_USER}/events/public?per_page=30`);
-  const push = Array.isArray(ev) && ev.find(e => e.type === 'PushEvent');
-  if (!push) return ['GitHub', `Building in public at github.com/${GITHUB_USER}`];
-  const repo = push.repo.name.split('/').pop(), commits = (push.payload && push.payload.commits) || [];
-  let msg = commits.length ? String(commits[commits.length - 1].message || '').split('\n')[0] : '';
-  if (msg.length > 48) msg = msg.slice(0, 46).trim() + '…';
-  return ['GitHub', `Pushed to ${repo} ${ago(push.created_at)}${msg ? `: “${msg}”` : ''}`];
+  const repos = await getJSON(`https://api.github.com/users/${GITHUB_USER}/repos?sort=pushed&per_page=2`);
+  if (!Array.isArray(repos)) return null;
+  const found = await Promise.all(repos.map(async r => {
+    const commits = await getJSON(`https://api.github.com/repos/${r.full_name}/commits?per_page=20`);
+    // skip merges and the daily book update
+    const c = Array.isArray(commits) && commits.find(c => c.parents.length < 2 && !/\[bot\]$/.test(c.commit.author.name));
+    return c && { repo: r.name, date: c.commit.committer.date, msg: c.commit.message.split('\n')[0] };
+  }));
+  const last = found.filter(Boolean).sort((a, b) => Date.parse(b.date) - Date.parse(a.date))[0];
+  if (!last) return null;
+  const msg = last.msg.length > 48 ? last.msg.slice(0, 46).trim() + '…' : last.msg;
+  return ['GitHub', `Pushed to ${last.repo} ${ago(last.date)}: “${msg}”`];
 }
 async function weatherItem() {
   const w = await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${SLC.lat}&longitude=${SLC.lon}&current=temperature_2m,weather_code&temperature_unit=fahrenheit&timezone=America%2FDenver`);
   const c = w && w.current; if (!c || typeof c.temperature_2m !== 'number') return null;
   return ['SLC right now', `${Math.round(c.temperature_2m)}°F and ${WX(c.weather_code)}`];
 }
-renderFeed([['GitHub', `Building in public at github.com/${GITHUB_USER}`], prodItem(), noteItem()]);
-Promise.all([githubItem(), weatherItem()]).then(([gh, wx]) => renderFeed([gh, wx, prodItem(), noteItem()]));
+let gh = ['GitHub', `Building in public at github.com/${GITHUB_USER}`], wx = null;
+const showFeed = () => renderFeed([gh, wx, prodItem(), noteItem()]);
+async function updateFeed() {
+  const [g, w] = await Promise.all([githubItem(), weatherItem()]);
+  gh = g || gh; wx = w || wx; // if a service doesn't answer, keep what's there
+  showFeed();
+}
+showFeed();
+updateFeed();
+setInterval(() => { if (!document.hidden) updateFeed(); }, 10 * 60 * 1000); // GitHub allows 60 requests an hour, and this uses 18
 
 // ---------- animations ----------
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
