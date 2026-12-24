@@ -915,22 +915,36 @@ async function getJSON(url) {
   try { const r = await fetch(url, { signal: ctl.signal }); return r.ok ? await r.json() : null; }
   catch (e) { return null; } finally { clearTimeout(t); }
 }
+// GitHub's activity feed can leave out pushes, so ask the repos themselves for their newest commits.
 async function githubItem() {
-  const ev = await getJSON(`https://api.github.com/users/${GITHUB_USER}/events/public?per_page=30`);
-  const push = Array.isArray(ev) && ev.find(e => e.type === 'PushEvent');
-  if (!push) return ['GitHub', `Building in public at github.com/${GITHUB_USER}`];
-  const repo = push.repo.name.split('/').pop(), commits = (push.payload && push.payload.commits) || [];
-  let msg = commits.length ? String(commits[commits.length - 1].message || '').split('\n')[0] : '';
-  if (msg.length > 48) msg = msg.slice(0, 46).trim() + '…';
-  return ['GitHub', `Pushed to ${repo} ${ago(push.created_at)}${msg ? `: “${msg}”` : ''}`];
+  const repos = await getJSON(`https://api.github.com/users/${GITHUB_USER}/repos?sort=pushed&per_page=2`);
+  if (!Array.isArray(repos)) return null;
+  const found = await Promise.all(repos.map(async r => {
+    const commits = await getJSON(`https://api.github.com/repos/${r.full_name}/commits?per_page=20`);
+    // skip merges and the daily book update
+    const c = Array.isArray(commits) && commits.find(c => c.parents.length < 2 && !/\[bot\]$/.test(c.commit.author.name));
+    return c && { repo: r.name, date: c.commit.committer.date, msg: c.commit.message.split('\n')[0] };
+  }));
+  const last = found.filter(Boolean).sort((a, b) => Date.parse(b.date) - Date.parse(a.date))[0];
+  if (!last) return null;
+  const msg = last.msg.length > 48 ? last.msg.slice(0, 46).trim() + '…' : last.msg;
+  return ['GitHub', `Pushed to ${last.repo} ${ago(last.date)}: “${msg}”`];
 }
 async function weatherItem() {
   const w = await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${SLC.lat}&longitude=${SLC.lon}&current=temperature_2m,weather_code&temperature_unit=fahrenheit&timezone=America%2FDenver`);
   const c = w && w.current; if (!c || typeof c.temperature_2m !== 'number') return null;
   return ['SLC right now', `${Math.round(c.temperature_2m)}°F and ${WX(c.weather_code)}`];
 }
-renderFeed([['GitHub', `Building in public at github.com/${GITHUB_USER}`], prodItem(), noteItem()]);
-Promise.all([githubItem(), weatherItem()]).then(([gh, wx]) => renderFeed([gh, wx, prodItem(), noteItem()]));
+let gh = ['GitHub', `Building in public at github.com/${GITHUB_USER}`], wx = null;
+const showFeed = () => renderFeed([gh, wx, prodItem(), noteItem()]);
+async function updateFeed() {
+  const [g, w] = await Promise.all([githubItem(), weatherItem()]);
+  gh = g || gh; wx = w || wx; // if a service doesn't answer, keep what's there
+  showFeed();
+}
+showFeed();
+updateFeed();
+setInterval(() => { if (!document.hidden) updateFeed(); }, 10 * 60 * 1000); // GitHub allows 60 requests an hour, and this uses 18
 
 // ---------- animations ----------
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
