@@ -256,8 +256,8 @@ body,section,header,footer{transition:background-color .6s,color .6s}
 <h3>Lore</h3>
 <div class="d">
 <p>An AI coding agent that lives in your terminal. Describe a change and it plans, calls tools, and proposes edits. Every tool that would modify a file goes into a diff queue instead, so those edits don't touch disk until you apply them.</p>
-<p>It indexes your code, docs and architecture decision records, chunks code along the syntax tree instead of by line count, and ranks what it retrieves by where it came from.</p>
-<div class="meta"><span class="st">Active · open source</span><span>Python</span><span>Textual</span><span>Ollama</span><span>ChromaDB</span><span>tree-sitter</span></div>
+<p>It indexes your code, docs and architecture decision records, splits Python code by function and class, and ranks what it retrieves by where it came from.</p>
+<div class="meta"><span class="st">Active · open source</span><span>Python</span><span>Textual</span><span>Ollama</span><span>ChromaDB</span></div>
 <p style="margin-top:14px"><a href="https://github.com/ThurgoodAlex/lore" target="_blank" rel="noopener">github.com/ThurgoodAlex/lore ↗</a></p>
 </div>
 <div class="thumb"></div>
@@ -784,7 +784,7 @@ const POSTCARDS = [
     tag: 'Lore', greet: 'Greetings from Lore', title: 'Ranking context by where it came from', stamp: '↑', color: 'pink',
     body: [
       'Lore retrieves context from three places: code, docs, and architecture decision records. Not all of it deserves the same trust. A design decision someone wrote down on purpose usually explains more than a random function does.',
-      'So retrieval gets a small boost by source: decision records score highest, then docs, then code. Code is also chunked along the syntax tree, so the agent sees whole functions and classes instead of arbitrary line windows.'
+      'So retrieval gets a small boost by source: decision records score highest, then docs, then code. Python code is also split by function and class, so the agent sees whole pieces instead of arbitrary windows of text.'
     ]
   },
   {
